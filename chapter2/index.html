@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Chapter 2: Matrices — Interactive visualizations for KLE Tech. Explore matrix operations, transformations, determinants, and inverses." />
+    <title>Ch.2 Matrices | KLE Tech </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../shared/chapter.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Sidebar toggle button -->
+    <button class="sidebar-toggle" id="sidebar-toggle" data-tip="Hide topics" aria-label="Toggle sidebar">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../index.html" class="back-btn">← Home</a>
+            <a href="../index.html" class="nav-kle-logo">
+                <img src="../images/kle_logo.png" alt="KLE Tech" />
+            </a>
+            <div class="nav-breadcrumb">
+                <span>Linear Algebra</span><span class="sep">/</span>
+                <span class="current">Chapter 2 · Matrices</span>
+            </div>
+            <div class="nav-chapter-nav">
+                <a href="../chapter1/index.html" class="ch-nav-btn">← Ch.1 Vectors</a>
+                <a href="../chapter3/index.html" class="ch-nav-btn">Ch.3 Systems →</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chapter-layout">
+        <aside class="sidebar">
+            <div class="sidebar-title">Chapter 2 Topics</div>
+            <a class="sidebar-item active" href="#intro"><span class="si-icon">📌</span> Introduction</a>
+            <a class="sidebar-item" href="#types"><span class="si-icon">🔲</span> Matrix Types</a>
+            <a class="sidebar-item" href="#operations"><span class="si-icon">⊞</span> Matrix Operations</a>
+            <a class="sidebar-item" href="#multiplication"><span class="si-icon">✕</span> Multiplication</a>
+            <a class="sidebar-item" href="#transform"><span class="si-icon">🔄</span> Linear Transforms</a>
+            <a class="sidebar-item" href="#determinant"><span class="si-icon">det</span> Determinant</a>
+            <a class="sidebar-item" href="#inverse"><span class="si-icon">A⁻¹</span> Inverse Matrix</a>
+            <a class="sidebar-item" href="#transpose"><span class="si-icon">Aᵀ</span> Transpose</a>
+            <a class="sidebar-item" href="#applications"><span class="si-icon">⚡</span> Applications</a>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-title">Navigate</div>
+            <a class="sidebar-item" href="../chapter1/index.html"><span class="si-icon">←</span> Ch.1 Vectors</a>
+            <a class="sidebar-item" href="../chapter3/index.html"><span class="si-icon">→</span> Ch.3 Systems</a>
+        </aside>
+
+        <main class="chapter-main">
+            <div class="ch-hero">
+                <div class="ch-number">Chapter 02</div>
+                <h1 class="ch-title">Matrices — Machines That<br /><span style="color:var(--accent)">Transform
+                        Data</span></h1>
+                <p class="ch-subtitle">A matrix is a rectangular array of numbers that acts as a <em>linear
+                        transformation machine</em>. Every matrix encodes a geometric operation — rotation, scaling,
+                    shearing, reflection — making them the core tool of graphics, robotics, machine learning, and
+                    circuit analysis.</p>
+                <div class="ch-meta">
+                    <div class="ch-meta-item"><span class="icon">📖</span> PP 58</div>
+                    <div class="ch-meta-item"><span class="icon">🎯</span> 9 Topics</div>
+                    <div class="ch-meta-item"><span class="icon">🎮</span> Live Transforms</div>
+                    <div class="ch-meta-item"><span class="icon">📊</span> Visual Decomposition</div>
+                </div>
+            </div>
+
+            <!-- Intro -->
+            <section class="content-section" id="intro">
+                <h2 class="topic-heading">📌 <span>Introduction to Matrices</span></h2>
+                <p class="topic-desc">A matrix A of size m×n has m rows and n columns. Each element Aᵢⱼ is at row i,
+                    column j. Matrices represent linear maps between vector spaces, systems of equations, and geometric
+                    transformations.</p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">📊</div>
+                        <h4>Notation</h4>
+                        <p>A = [aᵢⱼ] where i=row, j=column. A 2×3 matrix has 2 rows and 3 columns. Square matrices (n×n)
+                            are especially important.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔧</div>
+                        <h4>Purpose</h4>
+                        <p>Matrices encode linear transformations, solve systems of equations, represent graphs and
+                            networks, and store data in ML and signal processing.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🌐</div>
+                        <h4>Geometry</h4>
+                        <p>Every matrix A defines a linear map v ↦ Av. The columns of A tell you where the standard
+                            basis vectors î and ĵ land after the transformation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Types -->
+            <section class="content-section" id="types">
+                <h2 class="topic-heading">🔲 <span>Matrix Types</span></h2>
+                <p class="topic-desc">Different matrix structures carry special properties that simplify computations.
+                    Recognizing the type of matrix is the first step in solving problems efficiently.</p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🔷</div>
+                        <h4>Identity Matrix (I)</h4>
+                        <p>Square matrix with 1s on diagonal, 0s elsewhere. AI = IA = A. Acts like multiplication by 1.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Diagonal Matrix</h4>
+                        <p>Non-zero entries only on the main diagonal. Scales each basis direction independently. Easy
+                            to invert: [1/d₁, 1/d₂, ...].</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔺</div>
+                        <h4>Triangular Matrix</h4>
+                        <p>Upper or lower triangular. Determinant = product of diagonal entries. Arises naturally in
+                            Gaussian elimination.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔁</div>
+                        <h4>Symmetric Matrix</h4>
+                        <p>A = Aᵀ. Always diagonalizable with real eigenvalues. Common in covariance matrices, graph
+                            Laplacians.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🌀</div>
+                        <h4>Orthogonal Matrix</h4>
+                        <p>QᵀQ = I, so Q⁻¹ = Qᵀ. Represents rotations and reflections. Preserves lengths and angles.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">⬛</div>
+                        <h4>Zero Matrix</h4>
+                        <p>All entries = 0. Acts as additive identity. Any matrix × zero matrix = zero matrix.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Operations -->
+            <section class="content-section" id="operations">
+                <h2 class="topic-heading">⊞ <span>Matrix Operations</span></h2>
+                <p class="topic-desc">Matrices support addition, subtraction, and scalar multiplication — performed
+                    element-wise. Use the interactive calculator below to see results in real time.</p>
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">Matrix Calculator (2×2)</span>
+                        <div class="viz-controls">
+                            <button class="viz-btn active" onclick="setMatOp('add')" id="op-add">A + B</button>
+                            <button class="viz-btn" onclick="setMatOp('sub')" id="op-sub">A − B</button>
+                            <button class="viz-btn" onclick="setMatOp('scalar')" id="op-scalar">k·A</button>
+                        </div>
+                    </div>
+                    <div class="matrix-calc-area">
+                        <div class="mat-input-row">
+                            <div class="mat-input-group">
+                                <div class="mat-label">Matrix A</div>
+                                <div class="mat-grid-2">
+                                    <input type="number" class="mat-cell-input" id="a11" value="1" />
+                                    <input type="number" class="mat-cell-input" id="a12" value="2" />
+                                    <input type="number" class="mat-cell-input" id="a21" value="3" />
+                                    <input type="number" class="mat-cell-input" id="a22" value="4" />
+                                </div>
+                            </div>
+                            <div class="mat-op-sym" id="mat-op-sym">+</div>
+                            <div class="mat-input-group" id="mat-B-group">
+                                <div class="mat-label">Matrix B</div>
+                                <div class="mat-grid-2">
+                                    <input type="number" class="mat-cell-input" id="b11" value="5" />
+                                    <input type="number" class="mat-cell-input" id="b12" value="6" />
+                                    <input type="number" class="mat-cell-input" id="b21" value="7" />
+                                    <input type="number" class="mat-cell-input" id="b22" value="8" />
+                                </div>
+                            </div>
+                            <div class="mat-input-group" id="mat-k-group" style="display:none">
+                                <div class="mat-label">Scalar k</div>
+                                <input type="number" class="mat-cell-input" id="scalar-mat-k" value="2"
+                                    style="width:70px;font-size:1.5rem;height:70px" />
+                            </div>
+                            <div class="mat-op-sym">=</div>
+                            <div class="mat-input-group">
+                                <div class="mat-label" id="result-label">A + B</div>
+                                <div class="mat-grid-2" id="mat-result-grid">
+                                    <div class="mat-cell-result" id="r11">6</div>
+                                    <div class="mat-cell-result" id="r12">8</div>
+                                    <div class="mat-cell-result" id="r21">10</div>
+                                    <div class="mat-cell-result" id="r22">12</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viz-hint">💡 Edit any cell to see the result update instantly.</div>
+                </div>
+                <div class="formula-block">
+                    <span class="formula-label">Matrix Addition (element-wise)</span>
+                    (A+B)ᵢⱼ = Aᵢⱼ + Bᵢⱼ &nbsp;&nbsp; Requires same dimensions!<br />
+                    (k·A)ᵢⱼ = k·Aᵢⱼ &nbsp;&nbsp; Scales every entry by k
+                </div>
+            </section>
+
+            <!-- Multiplication -->
+            <section class="content-section" id="multiplication">
+                <h2 class="topic-heading">✕ <span>Matrix Multiplication</span></h2>
+                <p class="topic-desc">Matrix multiplication (AB) is <em>not</em> element-wise. The (i,j) entry of AB is
+                    the dot product of row i of A with column j of B. Requires inner dimensions to match: A(m×k) ·
+                    B(k×n) = C(m×n).</p>
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">Matrix Multiplication (2×2)</span>
+                    </div>
+                    <div class="matrix-calc-area">
+                        <div class="mat-input-row">
+                            <div class="mat-input-group">
+                                <div class="mat-label">Matrix A</div>
+                                <div class="mat-grid-2">
+                                    <input type="number" class="mat-cell-input" id="ma11" value="1" />
+                                    <input type="number" class="mat-cell-input" id="ma12" value="2" />
+                                    <input type="number" class="mat-cell-input" id="ma21" value="3" />
+                                    <input type="number" class="mat-cell-input" id="ma22" value="4" />
+                                </div>
+                            </div>
+                            <div class="mat-op-sym">×</div>
+                            <div class="mat-input-group">
+                                <div class="mat-label">Matrix B</div>
+                                <div class="mat-grid-2">
+                                    <input type="number" class="mat-cell-input" id="mb11" value="5" />
+                                    <input type="number" class="mat-cell-input" id="mb12" value="6" />
+                                    <input type="number" class="mat-cell-input" id="mb21" value="7" />
+                                    <input type="number" class="mat-cell-input" id="mb22" value="8" />
+                                </div>
+                            </div>
+                            <div class="mat-op-sym">=</div>
+                            <div class="mat-input-group">
+                                <div class="mat-label">A × B</div>
+                                <div class="mat-grid-2" id="mul-result-grid">
+                                    <div class="mat-cell-result" id="mr11">19</div>
+                                    <div class="mat-cell-result" id="mr12">22</div>
+                                    <div class="mat-cell-result" id="mr21">43</div>
+                                    <div class="mat-cell-result" id="mr22">50</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mul-formula-hint" id="mul-hint">
+                            C₁₁ = A₁₁·B₁₁ + A₁₂·B₂₁ = 1·5 + 2·7 = 19
+                        </div>
+                    </div>
+                    <div class="viz-hint">💡 Note: A×B ≠ B×A in general (non-commutative)!</div>
+                </div>
+                <div class="formula-block">
+                    <span class="formula-label">Matrix Multiplication Rule</span>
+                    Cᵢⱼ = Σₖ Aᵢₖ · Bₖⱼ (dot product of row i of A, col j of B)<br />
+                    AB ≠ BA &nbsp;(non-commutative) &nbsp;| &nbsp;A(BC) = (AB)C &nbsp;(associative)
+                </div>
+            </section>
+
+            <!-- Transforms -->
+            <section class="content-section" id="transform">
+                <h2 class="topic-heading">🔄 <span>Linear Transformations</span></h2>
+                <p class="topic-desc">Every 2×2 matrix defines a linear transformation of the plane. Watch how a unit
+                    square transforms as you modify the matrix entries. The columns of the matrix show where î and ĵ
+                    land.</p>
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">2D Linear Transformation Visualizer</span>
+                        <div class="viz-controls">
+                            <button class="viz-btn active" onclick="setTransform('identity')"
+                                id="tr-identity">Identity</button>
+                            <button class="viz-btn" onclick="setTransform('rotate')" id="tr-rotate">Rotate 45°</button>
+                            <button class="viz-btn" onclick="setTransform('shear')" id="tr-shear">Shear</button>
+                            <button class="viz-btn" onclick="setTransform('scale')" id="tr-scale">Scale</button>
+                            <button class="viz-btn" onclick="setTransform('reflect')" id="tr-reflect">Reflect</button>
+                            <button class="viz-btn" onclick="setTransform('custom')" id="tr-custom">Custom</button>
+                        </div>
+                    </div>
+                    <div class="controls-bar" id="custom-controls" style="display:none">
+                        <div class="ctrl-group">
+                            <span class="ctrl-label">Matrix Entries</span>
+                            <div class="ctrl-row" style="gap:0.5rem;">
+                                <input type="number" class="mat-cell-input" id="tr-a" value="1"
+                                    style="width:55px;height:45px;font-size:1rem" />
+                                <input type="number" class="mat-cell-input" id="tr-b" value="0"
+                                    style="width:55px;height:45px;font-size:1rem" />
+                                <input type="number" class="mat-cell-input" id="tr-c" value="0"
+                                    style="width:55px;height:45px;font-size:1rem" />
+                                <input type="number" class="mat-cell-input" id="tr-d" value="1"
+                                    style="width:55px;height:45px;font-size:1rem" />
+                            </div>
+                        </div>
+                        <div class="ctrl-group">
+                            <span class="ctrl-label">Det(A)</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="det-display"
+                                    style="font-size:1.3rem">1.00</span></div>
+                        </div>
+                    </div>
+                    <div class="viz-canvas-wrap">
+                        <canvas id="transform-canvas" height="420"></canvas>
+                    </div>
+                    <div class="viz-hint">💡 Grey = original grid · Coloured = transformed grid. Det = area scale
+                        factor.</div>
+                </div>
+                <div class="formula-block">
+                    <span class="formula-label">2D Rotation Matrix</span>
+                    R(θ) = [cosθ -sinθ] → rotates vectors by angle θ
+                    [sinθ cosθ]<br />
+                    Shear: [[1,k],[0,1]] | Scale: [[sx,0],[0,sy]]
+                </div>
+            </section>
+
+            <!-- Determinant -->
+            <section class="content-section" id="determinant">
+                <h2 class="topic-heading">det <span>Determinant</span></h2>
+                <p class="topic-desc">The determinant is a scalar that encodes the <em>signed area scale factor</em> of
+                    the transformation. A det = 0 means the matrix collapses space to lower dimension (singular). |det|
+                    > 1 stretches, |det| < 1 shrinks, negative det flips orientation.</p>
+                        <div class="viz-wrapper">
+                            <div class="viz-header">
+                                <span class="viz-title">Determinant — Area Interpretation</span>
+                            </div>
+                            <div class="controls-bar">
+                                <div class="ctrl-group">
+                                    <span class="ctrl-label">Matrix [[a,b],[c,d]]</span>
+                                    <div class="ctrl-row" style="gap:0.5rem">
+                                        <div style="display:flex;flex-direction:column;gap:0.4rem">
+                                            <div class="ctrl-row">
+                                                <input type="range" id="det-a" min="-3" max="3" step="0.1" value="2"
+                                                    style="width:100px" />
+                                                <span class="ctrl-val" id="det-a-val">a=2</span>
+                                            </div>
+                                            <div class="ctrl-row">
+                                                <input type="range" id="det-b" min="-3" max="3" step="0.1" value="1"
+                                                    style="width:100px" />
+                                                <span class="ctrl-val" id="det-b-val">b=1</span>
+                                            </div>
+                                        </div>
+                                        <div style="display:flex;flex-direction:column;gap:0.4rem">
+                                            <div class="ctrl-row">
+                                                <input type="range" id="det-c" min="-3" max="3" step="0.1" value="1"
+                                                    style="width:100px" />
+                                                <span class="ctrl-val" id="det-c-val">c=1</span>
+                                            </div>
+                                            <div class="ctrl-row">
+                                                <input type="range" id="det-d" min="-3" max="3" step="0.1" value="2"
+                                                    style="width:100px" />
+                                                <span class="ctrl-val" id="det-d-val">d=2</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ctrl-group">
+                                    <span class="ctrl-label">det(A) = ad − bc</span>
+                                    <div class="ctrl-row">
+                                        <span class="ctrl-val" id="det-result-val" style="font-size:1.5rem">3.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="viz-canvas-wrap">
+                                <canvas id="det-canvas" height="380"></canvas>
+                            </div>
+                            <div class="viz-hint">💡 When det = 0, the parallelogram collapses to a line — the matrix is
+                                singular!</div>
+                        </div>
+                        <div class="formula-block">
+                            <span class="formula-label">Determinant (2×2)</span>
+                            det[[a,b],[c,d]] = ad − bc<br />
+                            det = 0 → Singular (no inverse) | det ≠ 0 → Invertible
+                        </div>
+            </section>
+
+            <!-- Inverse -->
+            <section class="content-section" id="inverse">
+                <h2 class="topic-heading">A⁻¹ <span>Inverse Matrix</span></h2>
+                <p class="topic-desc">The inverse A⁻¹ of a matrix A satisfies A·A⁻¹ = A⁻¹·A = I. It represents the
+                    "reverse" transformation. Only square matrices with non-zero determinant are invertible. The inverse
+                    undoes what A did.</p>
+                <div class="viz-wrapper">
+                    <div class="viz-header"><span class="viz-title">2×2 Matrix Inverse Calculator</span></div>
+                    <div class="matrix-calc-area">
+                        <div class="mat-input-row">
+                            <div class="mat-input-group">
+                                <div class="mat-label">Matrix A</div>
+                                <div class="mat-grid-2">
+                                    <input type="number" class="mat-cell-input" id="inv-a11" value="4" />
+                                    <input type="number" class="mat-cell-input" id="inv-a12" value="7" />
+                                    <input type="number" class="mat-cell-input" id="inv-a21" value="2" />
+                                    <input type="number" class="mat-cell-input" id="inv-a22" value="6" />
+                                </div>
+                            </div>
+                            <div class="mat-op-sym">→ &nbsp;A⁻¹ =</div>
+                            <div class="mat-input-group">
+                                <div class="mat-label">Inverse A⁻¹</div>
+                                <div class="mat-grid-2" id="inv-result">
+                                    <div class="mat-cell-result" id="inv-r11">0.6</div>
+                                    <div class="mat-cell-result" id="inv-r12">-0.7</div>
+                                    <div class="mat-cell-result" id="inv-r21">-0.2</div>
+                                    <div class="mat-cell-result" id="inv-r22">0.4</div>
+                                </div>
+                            </div>
+                            <div class="mat-input-group">
+                                <div class="mat-label" id="inv-det-label">det = 10</div>
+                                <div
+                                    style="padding:0.5rem; font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:0.85rem; line-height:1.8">
+                                    A⁻¹ = (1/det)·[[d,−b],[−c,a]]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viz-hint">💡 If det = 0 (singular matrix), no inverse exists!</div>
+                </div>
+                <div class="formula-block">
+                    <span class="formula-label">2×2 Inverse Formula</span>
+                    A⁻¹ = (1/det(A)) · [[d,−b],[−c,a]] where A = [[a,b],[c,d]]
+                </div>
+            </section>
+
+            <!-- Transpose -->
+            <section class="content-section" id="transpose">
+                <h2 class="topic-heading">Aᵀ <span>Transpose</span></h2>
+                <p class="topic-desc">The transpose of a matrix A, written Aᵀ, flips rows and columns: (Aᵀ)ᵢⱼ = Aⱼᵢ.
+                    Used extensively in least-squares, symmetric matrices, and the definition of orthogonal matrices.
+                </p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🔄</div>
+                        <h4>Definition</h4>
+                        <p>(Aᵀ)ᵢⱼ = Aⱼᵢ. If A is m×n, then Aᵀ is n×m. Rows become columns.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Properties</h4>
+                        <p>(AB)ᵀ = BᵀAᵀ, (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ, (kA)ᵀ = kAᵀ.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔁</div>
+                        <h4>Symmetric Matrices</h4>
+                        <p>If A = Aᵀ, A is symmetric. These arise in physics (inertia tensors, covariance matrices) and
+                            have real eigenvalues.</p>
+                    </div>
+                </div>
+                <div class="formula-block">
+                    <span class="formula-label">Transpose Example</span>
+                    A = [[1,2,3],[4,5,6]] → Aᵀ = [[1,4],[2,5],[3,6]]<br />
+                    (AB)ᵀ = BᵀAᵀ &nbsp;&nbsp; (Reverses order!)
+                </div>
+            </section>
+
+            <!-- Applications -->
+            <section class="content-section" id="applications">
+                <h2 class="topic-heading">⚡ <span>Applications in Data & Engineering</span></h2>
+                <p class="topic-desc">Matrices are the backbone of modern computation. Every neural network layer, every
+                    graphics pipeline, every physics simulation relies on matrix operations.</p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🤖</div>
+                        <h4>Neural Networks</h4>
+                        <p>Each layer computes y = Wx + b. The weight matrix W is learned through gradient descent.
+                            Backpropagation uses matrix transposes.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🎮</div>
+                        <h4>3D Graphics</h4>
+                        <p>Model, View, and Projection matrices transform 3D world coordinates to 2D screen pixels.
+                            Every frame rendered involves matrix multiplications.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📡</div>
+                        <h4>Circuit Analysis</h4>
+                        <p>Nodal analysis of resistive circuits forms a matrix equation Gv = i. The conductance matrix G
+                            is banded and symmetric.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔬</div>
+                        <h4>Quantum Mechanics</h4>
+                        <p>Observables are Hermitian matrices. State evolution uses unitary matrices. Measurement
+                            collapses states using projection matrices.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📊</div>
+                        <h4>Data Science</h4>
+                        <p>Datasets are m×n matrices (m samples, n features). PCA uses eigendecomposition of the
+                            covariance matrix to reduce dimensionality.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🤖</div>
+                        <h4>Robotics</h4>
+                        <p>Transformation matrices encode the position and orientation of robot links. Kinematic chains
+                            are products of transformation matrices.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="chapter-footer-nav">
+                <a href="../chapter1/index.html" class="ch-foot-btn">
+                    <span class="ch-foot-label">← Previous</span>
+                    <span class="ch-foot-title">Ch.1: Vectors</span>
+                </a>
+                <a href="../chapter3/index.html" class="ch-foot-btn next">
+                    <span class="ch-foot-label">Next Chapter →</span>
+                    <span class="ch-foot-title">Ch.3: Linear Systems</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('sidebar-toggle');
+            var overlay = document.getElementById('sidebar-overlay');
+            if (window.innerWidth <= 900) document.body.classList.add('sidebar-collapsed');
+            function updateTip() {
+                btn.setAttribute('data-tip', document.body.classList.contains('sidebar-collapsed') ? 'Show topics' : 'Hide topics');
+            }
+            updateTip();
+            btn.addEventListener('click', function () { document.body.classList.toggle('sidebar-collapsed'); updateTip(); });
+            overlay.addEventListener('click', function () { document.body.classList.add('sidebar-collapsed'); updateTip(); });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Interactive Linear Algebra visualizations for KLE Tech ECE students (2nd Year, 4th Semester). Explore vectors, matrices, eigenvalues, SVD and more." />
+    <title>Linear Algebra — KLE Tech </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="images/kle_logo.png" alt="KLE Tech" class="kle-logo" />
+                <div class="nav-logo-text">
+                    <span class="nav-logo-title">Linear Algebra</span>
+                    <span class="nav-logo-sub">2nd Year • 4th Semester</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#chapters" class="nav-link">Chapters</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="chapter1/index.html" class="nav-cta">Start Learning →</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#chapters">Chapters</a>
+            <a href="#about">About</a>
+            <a href="chapter1/index.html">Start Learning</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                2nd Year • 4th Semester
+            </div>
+            <h1 class="hero-title">
+                Linear Algebra<br />
+                <span class="gradient-text">Visualized</span>
+            </h1>
+            <p class="hero-subtitle">
+                Transform abstract mathematics into intuitive visual experiences.<br />
+                7 chapters · Interactive simulations · Real-world applications
+            </p>
+            <div class="hero-actions">
+                <a href="#chapters" class="btn btn-primary">
+                    Explore Chapters
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="chapter1/index.html" class="btn btn-ghost">
+                    Start from Ch. 1
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Chapters</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">40+</span>
+                    <span class="stat-label">Topics</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Visualizations</span>
+                </div>
+            </div>
+        </div>
+        <!-- Hero: Authentic 3×3 Matrix -->
+        <div class="hero-visual">
+            <div class="matrix-display" id="matrix-display">
+                <div class="matrix-bracket left">[</div>
+                <div class="hero-matrix-grid">
+                    <span class="hm-cell diag">3</span> <span class="hm-cell">1</span> <span class="hm-cell">0</span>
+                    <span class="hm-cell">−1</span> <span class="hm-cell diag">5</span> <span class="hm-cell">2</span>
+                    <span class="hm-cell">0</span> <span class="hm-cell">4</span> <span class="hm-cell diag">7</span>
+                </div>
+                <div class="matrix-bracket right">]</div>
+            </div>
+            <p class="matrix-caption">A 3×3 matrix — a machine that<br />transforms space itself</p>
+        </div>
+    </header>
+
+    <!-- Chapters Section -->
+    <section class="chapters-section" id="chapters">
+        <div class="section-header">
+            <span class="section-label">Course Content</span>
+            <h2 class="section-title">All 7 Chapters</h2>
+            <p class="section-sub">Click any chapter to dive into interactive visualizations</p>
+        </div>
+        <div class="chapters-grid" id="chapters-grid">
+
+            <a href="chapter1/index.html" class="chapter-card" data-ch="1" style="--accent:#6C63FF">
+                <div class="card-number">01</div>
+                <div class="card-icon">→</div>
+                <div class="card-content">
+                    <h3>Vectors: The Language of Modern Electronics</h3>
+                    <p>Multi-dimensional quantities, geometric interpretation & algebraic manipulation.</p>
+                </div>
+                <div class="card-tags">
+                    <span>Vector Operations</span>
+                    <span>Dot Product</span>
+                    <span>Cross Product</span>
+                    <span>Geometry</span>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="chapter2/index.html" class="chapter-card" data-ch="2" style="--accent:#FF6B6B">
+                <div class="card-number">02</div>
+                <div class="card-icon">⊞</div>
+                <div class="card-content">
+                    <h3>Matrices — Machines That Transform Data</h3>
+                    <p>Transformation operators, matrix structure and geometric effect.</p>
+                </div>
+                <div class="card-tags">
+                    <span>Matrix Ops</span>
+                    <span>Determinant</span>
+                    <span>Inverse</span>
+                    <span>Transforms</span>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="chapter3/index.html" class="chapter-card" data-ch="3" style="--accent:#4ECDC4">
+                <div class="card-number">03</div>
+                <div class="card-icon">≡</div>
+                <div class="card-content">
+                    <h3>Systems of Linear Equations</h3>
+                    <p>Solvability of linear systems with applications to circuit analysis.</p>
+                </div>
+                <div class="card-tags">
+                    <span>Gaussian Elim.</span>
+                    <span>Row Echelon</span>
+                    <span>Cramer's Rule</span>
+                    <span>Circuits</span>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="chapter4/index.html" class="chapter-card" data-ch="4" style="--accent:#FFD93D">
+                <div class="card-number">04</div>
+                <div class="card-icon">⊕</div>
+                <div class="card-content">
+                    <h3>Vector Spaces — The Hidden Structure Behind Everything</h3>
+                    <p>Vector spaces, subspaces, basis & dimension — the framework of linear algebra.</p>
+                </div>
+                <div class="card-tags">
+                    <span>Subspaces</span>
+                    <span>Basis</span>
+                    <span>Dimension</span>
+                    <span>Span</span>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="chapter5/index.html" class="chapter-card" data-ch="5" style="--accent:#A8E6CF">
+                <div class="card-number">05</div>
+                <div class="card-icon">⊥</div>
+                <div class="card-content">
+                    <h3>Inner Products and Orthogonality</h3>
+                    <p>Orthogonality, projection & least-squares methods for signal processing.</p>
+                </div>
+                <div class="card-tags">
+                    <span>Inner Product</span>
+                    <span>Projection</span>
+                    <span>Gram–Schmidt</span>
+                    <span>Least Squares</span>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="chapter6/index.html" class="chapter-card" data-ch="6" style="--accent:#FF8B94">
+                <div class="card-number">06</div>
+                <div class="card-icon">λ</div>
+                <div class="card-content">
+                    <h3>Eigenvalues, Eigenvectors and System Modes</h3>
+                    <p>System dynamics, stability analysis & coupled systems.</p>
+                </div>
+                <div class="card-tags">
+                    <span>Eigenvalues</span>
+                    <span>Eigenvectors</span>
+                    <span>Diagonalization</span>
+                    <span>Stability</span>
+                </div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <a href="chapter7/index.html" class="chapter-card featured" data-ch="7" style="--accent:#C77DFF">
+                <div class="card-number">07</div>
+                <div class="card-icon">Σ</div>
+                <div class="card-content">
+                    <h3>The Singular Value Decomposition (SVD): The Master Tool</h3>
+                    <p>Dimensionality reduction, noise filtering & data compression.</p>
+                </div>
+                <div class="card-tags">
+                    <span>SVD</span>
+                    <span>PCA</span>
+                    <span>Compression</span>
+                    <span>Noise Filter</span>
+                </div>
+                <div class="card-arrow">→</div>
+                <div class="featured-label">★ Master Tool</div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-inner">
+            <div class="about-text">
+                <span class="section-label">About This Course</span>
+                <h2>Why Linear Algebra Matters</h2>
+                <p>Linear algebra is the structural language of engineering systems — from machine learning and computer
+                    graphics to quantum computing and signal processing. This interactive platform transforms abstract
+                    concepts into intuitive, deeply memorable visual experiences.</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div>
+                            <strong>Visual First</strong>
+                            <p>Every concept is paired with an interactive visualization you can manipulate in
+                                real-time.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div>
+                            <strong>Electronics Context</strong>
+                            <p>Kirchhoff's laws, phasor analysis, circuit matrices — real problems from your branch.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📐</div>
+                        <div>
+                            <strong>Step-by-Step</strong>
+                            <p>Follow derivations and computations at your own pace with guided explanations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="formula-cards">
+                    <div class="formula-card fc1">
+                        <span class="f-label">Eigenvalue equation</span>
+                        <span class="f-math">Av = λv</span>
+                    </div>
+                    <div class="formula-card fc2">
+                        <span class="f-label">SVD decomposition</span>
+                        <span class="f-math">A = UΣVᵀ</span>
+                    </div>
+                    <div class="formula-card fc3">
+                        <span class="f-label">Dot product</span>
+                        <span class="f-math">a·b = |a||b|cosθ</span>
+                    </div>
+                    <div class="formula-card fc4">
+                        <span class="f-label">Projection</span>
+                        <span class="f-math">proj<sub>b</sub>a = (a·b/b·b)b</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Section -->
+    <section class="instructor-section" id="instructor">
+        <div class="instructor-inner">
+            <div class="section-header">
+                <span class="section-label">Your Instructor</span>
+                <h2 class="section-title">Meet the Faculty</h2>
+            </div>
+            <div class="instructor-card">
+                <div class="instructor-avatar-wrap">
+                    <div class="avatar-ring">
+                        <span class="avatar-initials">SHA</span>
+                    </div>
+                    <div class="avatar-badge">ECE Faculty</div>
+                </div>
+                <div class="instructor-info">
+                    <h3 class="instructor-name">Dr. Shivashankar A. Huddar</h3>
+                    <p class="instructor-title">Department of Electronics and Communication &nbsp;·&nbsp; KLE
+                        Technological University,
+                        Hubballi</p>
+                    <blockquote class="instructor-quote">
+                        &ldquo;This course treats Linear Algebra as a structural language for engineering systems —
+                        taught by ECE faculty, contextualized through Electronics examples, and
+                        internalized via computational laboratories.&rdquo;
+                    </blockquote>
+                    <div class="instructor-contact-row">
+                        <a href="mailto:shivashankarhuddar@kletech.ac.in" class="instructor-email">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            shivashankarhuddar@kletech.ac.in
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="philosophy-grid">
+                <div class="philosophy-card">
+                    <div class="phi-icon">📐</div>
+                    <h4>Rigorous Mathematics</h4>
+                    <p>Every concept is built from precise definitions and proved rigorously — giving you the
+                        confidence
+                        to apply it anywhere.</p>
+                </div>
+                <div class="philosophy-card">
+                    <div class="phi-icon">⚡</div>
+                    <h4>Electronics Context</h4>
+                    <p>Kirchhoff's laws, phasor analysis, signal processing, and circuit matrices — real problems
+                        from
+                        your own branch.</p>
+                </div>
+                <div class="philosophy-card">
+                    <div class="phi-icon">🧪</div>
+                    <h4>Computational Labs</h4>
+                    <p>Interactive visualizations replace passive note-taking. Drag, adjust, and explore until the
+                        math
+                        truly clicks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KLE Brand Stripe -->
+    <div class="kle-stripe"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="images/kle_logo.png" alt="KLE Tech" />
+                <span class="footer-logo-text">KLE Technological University</span>
+            </div>
+            <p>Department of Electronics and Communication • 2nd Year • 4th Semester • Dr. Shivashankar A.
+                Huddar &nbsp;•&nbsp;
+                <a href="mailto:shivashankarhuddar@kletech.ac.in"
+                    style="color:inherit;text-decoration:underline;opacity:0.7">shivashankarhuddar@kletech.ac.in</a>
+            </p>
+            <div class="footer-links">
+                <a href="chapter1/index.html">Ch.1 Vectors</a>
+                <a href="chapter2/index.html">Ch.2 Matrices</a>
+                <a href="chapter3/index.html">Ch.3 Systems</a>
+                <a href="chapter4/index.html">Ch.4 Spaces</a>
+                <a href="chapter5/index.html">Ch.5 Orthogonality</a>
+                <a href="chapter6/index.html">Ch.6 Eigen</a>
+                <a href="chapter7/index.html">Ch.7 SVD</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

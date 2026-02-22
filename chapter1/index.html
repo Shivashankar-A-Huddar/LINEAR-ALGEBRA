@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Chapter 1: Vectors — Representing Multidimensional Information. KLE Tech • 2nd Year • 4th Semester. Interactive visualizations, ten axioms, linear combinations, ECE applications." />
+    <title>Ch.1 Vectors | KLE Tech </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../shared/chapter.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Sidebar toggle button -->
+    <button class="sidebar-toggle" id="sidebar-toggle" data-tip="Hide topics" aria-label="Toggle sidebar">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Nav -->
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../index.html" class="back-btn">← Home</a>
+            <a href="../index.html" class="nav-kle-logo"><img src="../images/kle_logo.png" alt="KLE Tech" /></a>
+            <div class="nav-breadcrumb">
+                <span>Linear Algebra</span>
+                <span class="sep">/</span>
+                <span class="current">Chapter 1 · Vectors</span>
+            </div>
+            <div class="nav-chapter-nav">
+                <span class="ch-nav-btn disabled">← Prev</span>
+                <a href="../chapter2/index.html" class="ch-nav-btn">Ch.2 Matrices →</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chapter-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Chapter 1 Topics</div>
+            <a class="sidebar-item active" href="#s11"><span class="si-icon">📌</span>1.1 What Is a Vector?</a>
+            <a class="sidebar-item" href="#s12"><span class="si-icon">➕</span>1.2 Vector Operations</a>
+            <a class="sidebar-item" href="#s13"><span class="si-icon">📋</span>1.3 Properties</a>
+            <a class="sidebar-item" href="#s14"><span class="si-icon">⚗️</span>1.4 Linear Combinations</a>
+            <a class="sidebar-item" href="#s15"><span class="si-icon">⭕</span>1.5 Zero Vector</a>
+            <a class="sidebar-item" href="#s16"><span class="si-icon">📊</span>1.6 Dimensionality</a>
+            <a class="sidebar-item" href="#s17"><span class="si-icon">🎨</span>1.7 Convex & Affine</a>
+            <a class="sidebar-item" href="#s18"><span class="si-icon">🔗</span>1.8 Linear Independence</a>
+            <a class="sidebar-item" href="#s19"><span class="si-icon">◇</span>1.9 Parallelogram Law</a>
+            <a class="sidebar-item" href="#s110"><span class="si-icon">✏️</span>1.10 Exercises</a>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-title">Navigate</div>
+            <a class="sidebar-item" href="../index.html"><span class="si-icon">🏠</span>All Chapters</a>
+            <a class="sidebar-item" href="../chapter2/index.html"><span class="si-icon">→</span>Ch.2 Matrices</a>
+        </aside>
+
+        <main class="chapter-main">
+            <!-- Hero -->
+            <div class="ch-hero">
+                <div class="ch-number">Chapter 01</div>
+                <h1 class="ch-title">Vectors<br /><span style="color:var(--accent)">Representing Multidimensional
+                        Information</span></h1>
+                <p class="ch-subtitle">
+                    Vectors are not just arrows — they are <em>structured collections of numbers</em> that represent
+                    real engineering quantities:
+                    colors on a screen, voltages in a circuit, frequencies in an audio signal.
+                    This chapter builds the intuition and rigour you need for everything that follows.
+                </p>
+                <div class="ch-meta">
+                    <div class="ch-meta-item"><span class="icon">📚</span> 10 Subtopics</div>
+                    <div class="ch-meta-item"><span class="icon">🎮</span> 5 Live Visualizers</div>
+                    <div class="ch-meta-item"><span class="icon">⚡</span> ECE Applications</div>
+                    <div class="ch-meta-item"><span class="icon">🔗</span> 3 Companion Sites</div>
+                </div>
+            </div>
+
+            <!-- ── 1.1 WHAT IS A VECTOR ── -->
+            <section class="content-section" id="s11">
+                <div class="section-number-badge">1.1</div>
+                <h2 class="topic-heading">📌 <span>What Is a Vector?</span></h2>
+                <p class="topic-desc">
+                    A <strong>vector</strong> is an <em>ordered list of numbers</em> — a structured container of
+                    information.
+                    Each number is a <strong>component</strong>, and the count of components is the
+                    <strong>dimension</strong>.
+                    Scalars (single numbers) tell you <em>how much</em>; vectors tell you <em>how much of each
+                        thing</em>.
+                </p>
+
+                <div class="callout callout-blue">
+                    <div class="callout-icon">💡</div>
+                    <div><strong>Core Theme:</strong> Vectors are not merely geometric arrows — they are <em>information
+                            containers</em>.
+                        A color is a vector [R, G, B]. A recipe is a vector [flour, sugar, butter, eggs].
+                        A node-voltage solution is a vector [V₁, V₂, … Vₙ]. The math is the same for all of them.</div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🎯</div>
+                        <h4>Scalar vs Vector</h4>
+                        <p><strong>Scalar:</strong> one number — temperature 25 °C, resistance 10 Ω, frequency 50
+                            Hz.<br />
+                            <strong>Vector:</strong> ordered list — velocity (30, 0, −5) m/s, RGB color (255, 128, 0).
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Notation</h4>
+                        <p><strong>v</strong> (bold), v&#x20D7; (arrow), or column: <br />
+                            <code>v = [v₁, v₂, …, vₙ]ᵀ ∈ ℝⁿ</code><br />
+                            Components tell you distance along each axis.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🎨</div>
+                        <h4>Color as a Vector</h4>
+                        <p>An RGB pixel is <strong>c</strong> = [R, G, B]ᵀ ∈ [0,255]³. Your screen mixes three primaries
+                            —
+                            each color is literally a point in a 3D vector space.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔌</div>
+                        <h4>Circuit Voltages</h4>
+                        <p>A circuit with n nodes has state <strong>V</strong> = [V₁, V₂, …, Vₙ]ᵀ.
+                            All node voltages collected into one vector — Kirchhoff's laws become A<strong>V</strong> =
+                            <strong>b</strong>.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📻</div>
+                        <h4>Audio as a Vector</h4>
+                        <p>A 1-second sound clip sampled at 44 100 Hz is a vector in ℝ⁴⁴¹⁰⁰.
+                            Noise cancellation is vector subtraction. Filtering is a linear operation on this vector.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📷</div>
+                        <h4>Images as Vectors</h4>
+                        <p>A 28×28 grayscale image (like an MNIST digit) is a vector in ℝ⁷⁸⁴.
+                            A 1080p RGB frame is a vector in ℝ⁶²²⁰⁸⁰. Neural networks treat them exactly this way.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🍳</div>
+                        <h4>Recipes as Vectors</h4>
+                        <p>A recipe: r = [flour, sugar, butter, eggs] = [200g, 100g, 50g, 2].
+                            A shopping list for 3 batches: 3r = [600g, 300g, 150g, 6].
+                            Combining two recipes = vector addition of their ingredient lists.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🎵</div>
+                        <h4>Song Feature Vectors</h4>
+                        <p>Spotify describes each song as a vector: [tempo, energy, valence, danceability, loudness].
+                            Two songs with similar feature vectors sound alike.
+                            Recommendation engines compute distances between these vectors.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive RGB Color Mixer Demo -->
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">RGB Color Mixer: Every Color is a Vector</span>
+                    </div>
+                    <div class="controls-bar">
+                        <div class="ctrl-group"><span class="ctrl-label" style="color:#DC2626">Red (0 to 255)</span>
+                            <div class="ctrl-row"><input type="range" id="rgb-r" min="0" max="255" step="1" value="100"
+                                    style="accent-color:#DC2626" /><span class="ctrl-val" id="rgb-r-val"
+                                    style="color:#DC2626">100</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label" style="color:#16A34A">Green (0 to 255)</span>
+                            <div class="ctrl-row"><input type="range" id="rgb-g" min="0" max="255" step="1" value="180"
+                                    style="accent-color:#16A34A" /><span class="ctrl-val" id="rgb-g-val"
+                                    style="color:#16A34A">180</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label" style="color:#2563EB">Blue (0 to 255)</span>
+                            <div class="ctrl-row"><input type="range" id="rgb-b" min="0" max="255" step="1" value="220"
+                                    style="accent-color:#2563EB" /><span class="ctrl-val" id="rgb-b-val"
+                                    style="color:#2563EB">220</span></div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:stretch; border-top:1px solid var(--border)">
+                        <div id="rgb-preview"
+                            style="flex:1; min-height:120px; background:rgb(100,180,220); transition:background 0.15s">
+                        </div>
+                        <div
+                            style="flex:1; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:var(--bg); border-left:1px solid var(--border)">
+                            <div style="text-align:center">
+                                <div
+                                    style="font-size:0.72rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem">
+                                    Vector Notation</div>
+                                <div id="rgb-vector"
+                                    style="font-family:'JetBrains Mono',monospace; font-size:1.15rem; font-weight:700; color:var(--accent)">
+                                    c = [100, 180, 220]<sup>T</sup></div>
+                                <div id="rgb-hex"
+                                    style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--text-muted); margin-top:0.3rem">
+                                    #64B4DC</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viz-hint">Drag each slider to set a component. The color you see IS the vector [R, G,
+                        B]. Set all to 0 = black (zero vector). Set all to 255 = white.</div>
+                </div>
+
+                <!-- Companion site: color -->
+                <div class="companion-embed">
+                    <div class="companion-header">
+                        <span class="companion-tag">🔗 Teammate Project</span>
+                        <span class="companion-title">Linear Algebra in Color — RGB as Vectors</span>
+                    </div>
+                    <p class="companion-desc">
+                        Your classmates built an interactive site showing how your phone screen uses linear algebra to
+                        mix millions of colors
+                        from just 3 primary vectors: <strong>R</strong> = [1,0,0], <strong>G</strong> = [0,1,0],
+                        <strong>B</strong> = [0,0,1].
+                        Every pixel is a linear combination — this is vector addition in action.
+                    </p>
+                    <a href="https://linearalgebraincolor.lovable.app/" target="_blank" rel="noopener"
+                        class="companion-btn">
+                        🎨 Explore Linear Algebra in Color →
+                    </a>
+                </div>
+
+                <!-- Companion site: audio -->
+                <div class="companion-embed" style="margin-top:1rem">
+                    <div class="companion-header">
+                        <span class="companion-tag">🔗 Teammate Project</span>
+                        <span class="companion-title">The Silence Between Your Ears — Audio Vectors</span>
+                    </div>
+                    <p class="companion-desc">
+                        How do noise-cancelling headphones work? They subtract a vector! This interactive journey shows
+                        how
+                        audio signals are vectors, and how linear algebra enables the "silence" in your headphones.
+                    </p>
+                    <a href="https://silencebetweenears.lovable.app/" target="_blank" rel="noopener"
+                        class="companion-btn">
+                        🎧 Explore Audio Linear Algebra →
+                    </a>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Vector in ℝⁿ</span>
+                    v = [v₁, v₂, …, vₙ]ᵀ &nbsp; — n-tuple of real numbers, dimension = n<br />
+                    ℝ² : v = [x, y]ᵀ = x·î + y·ĵ &nbsp;&nbsp;&nbsp; ℝ³ : v = [x,y,z]ᵀ = x·î + y·ĵ + z·k̂
+                </div>
+            </section>
+
+            <!-- ── 1.2 VECTOR OPERATIONS ── -->
+            <section class="content-section" id="s12">
+                <div class="section-number-badge">1.2</div>
+                <h2 class="topic-heading">➕ <span>Vector Operations</span></h2>
+                <p class="topic-desc">
+                    Two fundamental operations define vector arithmetic: <strong>addition</strong> (combine two vectors
+                    component-wise)
+                    and <strong>scalar multiplication</strong> (stretch, shrink, or reverse a vector).
+                    Every other operation in linear algebra is built from these two.
+                </p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">➕</div>
+                        <h4>Addition — Component-wise</h4>
+                        <p><strong>u + v</strong> = [u₁+v₁, u₂+v₂, …, uₙ+vₙ]ᵀ<br />
+                            Geometrically: place v's tail at u's tip — the sum reaches the new tip.<br />
+                            Colors: mixing RGB values component by component.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">✕</div>
+                        <h4>Scalar Multiplication</h4>
+                        <p>k·<strong>v</strong> = [kv₁, kv₂, …, kvₙ]ᵀ<br />
+                            k > 1: stretch &nbsp; k ∈ (0,1): shrink &nbsp; k
+                            < 0: reverse direction<br />
+                            Doubling the voltage vector doubles all node voltages.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">⚡</div>
+                        <h4>Physical Intuition</h4>
+                        <p>Superposition in ECE: total field = E₁ + E₂ + E₃ (vector addition).
+                            Scaling a signal by gain k: output = k · input (scalar multiplication on the audio vector).
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🛒</div>
+                        <h4>Adding Shopping Lists</h4>
+                        <p>List A: [2 kg rice, 1 L oil, 6 eggs]. List B: [1 kg rice, 2 L oil, 0 eggs].
+                            A + B = [3, 3, 6]. Addition is component-wise; each item adds independently.
+                            This works because shopping lists are vectors.</p>
+                    </div>
+                </div>
+
+                <!-- Vector Visualizer -->
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">2D Vector Visualizer — Representation</span>
+                        <div class="viz-controls">
+                            <button class="viz-btn active" id="btn-show-components"
+                                onclick="toggleComponents()">Components</button>
+                            <button class="viz-btn active" id="btn-show-angle" onclick="toggleAngle()">Angle
+                                Arc</button>
+                            <button class="viz-btn" id="btn-show-calc" onclick="toggleCalc()">Calculations</button>
+                            <button class="viz-btn" onclick="resetVec()">Reset</button>
+                        </div>
+                    </div>
+                    <div class="controls-bar">
+                        <div class="ctrl-group"><span class="ctrl-label">x component</span>
+                            <div class="ctrl-row"><input type="range" id="vec-x" min="-5" max="5" step="0.1"
+                                    value="3" /><span class="ctrl-val" id="vec-x-val">3.0</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">y component</span>
+                            <div class="ctrl-row"><input type="range" id="vec-y" min="-5" max="5" step="0.1"
+                                    value="2" /><span class="ctrl-val" id="vec-y-val">2.0</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">|v| magnitude</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="vec-mag"
+                                    style="font-size:1.2rem;color:var(--accent);font-weight:700">3.61</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">angle θ</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="vec-angle"
+                                    style="color:#D97706;font-weight:700">33.7°</span></div>
+                        </div>
+                    </div>
+                    <!-- Side-by-side container for calculations + canvas -->
+                    <div id="calc-canvas-row" class="calc-canvas-row">
+                        <!-- Step-by-step calculations panel (hidden by default) -->
+                        <div id="calc-panel" class="calc-panel" style="display:none">
+                            <div class="calc-title">Step-by-step Calculations</div>
+                            <div class="calc-steps" id="calc-steps"></div>
+                        </div>
+                        <div class="viz-canvas-wrap"><canvas id="vec-canvas" height="500"></canvas></div>
+                    </div>
+                    <div class="viz-hint">Drag the arrow tip directly, or use the sliders. Watch |v| = sqrt(x^2+y^2)
+                        update live.</div>
+                </div>
+
+                <!-- Vector Addition Visualizer -->
+                <div class="viz-wrapper" style="margin-top:2rem">
+                    <div class="viz-header">
+                        <span class="viz-title">Vector Addition — Parallelogram & Triangle Rule</span>
+                        <div class="viz-controls">
+                            <button class="viz-btn active" id="btn-parallelogram"
+                                onclick="setAddMode('parallelogram')">Parallelogram</button>
+                            <button class="viz-btn" id="btn-triangle" onclick="setAddMode('triangle')">Triangle
+                                Rule</button>
+                        </div>
+                    </div>
+                    <div class="controls-bar">
+                        <div class="ctrl-group"><span class="ctrl-label">Vector A</span>
+                            <div class="ctrl-row"><input type="range" id="add-ax" min="-4" max="4" step="0.1"
+                                    value="3" /><span class="ctrl-val" id="add-ax-val">Ax=3</span></div>
+                            <div class="ctrl-row"><input type="range" id="add-ay" min="-4" max="4" step="0.1"
+                                    value="1" /><span class="ctrl-val" id="add-ay-val">Ay=1</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">Vector B</span>
+                            <div class="ctrl-row"><input type="range" id="add-bx" min="-4" max="4" step="0.1"
+                                    value="1" /><span class="ctrl-val" id="add-bx-val">Bx=1</span></div>
+                            <div class="ctrl-row"><input type="range" id="add-by" min="-4" max="4" step="0.1"
+                                    value="3" /><span class="ctrl-val" id="add-by-val">By=3</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">R = A + B</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="add-result"
+                                    style="font-weight:700;color:#7C3AED">R = (4, 4)</span></div>
+                        </div>
+                    </div>
+                    <div class="viz-canvas-wrap"><canvas id="add-canvas" height="360"></canvas></div>
+                    <div class="viz-hint">💡 <span style="color:#7C3AED;font-weight:600">Purple arrow</span> = resultant
+                        R. Switch mode: Triangle places B's tail at A's tip. Same result!</div>
+                </div>
+
+                <!-- Scalar mult -->
+                <div class="viz-wrapper" style="margin-top:2rem">
+                    <div class="viz-header"><span class="viz-title">Scalar Multiplication — Stretch, Shrink,
+                            Reverse</span></div>
+                    <div class="controls-bar">
+                        <div class="ctrl-group"><span class="ctrl-label">Base v = (2, 1) — Scalar k</span>
+                            <div class="ctrl-row"><input type="range" id="scalar-k" min="-3" max="3" step="0.05"
+                                    value="1.5" /><span class="ctrl-val" id="scalar-k-val">k = 1.50</span></div>
+                        </div>
+                    </div>
+                    <div class="viz-canvas-wrap"><canvas id="scalar-canvas" height="300"></canvas></div>
+                    <div class="viz-hint">💡 Drag to negative k → arrow <span
+                            style="color:#DC2626;font-weight:600">reverses</span>! At k=0 → <strong>zero
+                            vector</strong>.</div>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Operations</span>
+                    u + v = [u₁+v₁, …, uₙ+vₙ]ᵀ &nbsp;&nbsp;&nbsp; k·v = [kv₁, …, kvₙ]ᵀ<br />
+                    |v| = √(v₁²+v₂²+…+vₙ²) &nbsp;&nbsp;&nbsp; θ = arctan(y/x)
+                </div>
+            </section>
+
+            <!-- ── 1.3 PROPERTIES ── -->
+            <section class="content-section" id="s13">
+                <div class="section-number-badge">1.3</div>
+                <h2 class="topic-heading">📋 <span>Properties of Vector Operations — The 10 Axioms</span></h2>
+                <p class="topic-desc">
+                    A <strong>Vector Space</strong> is any set where addition and scalar multiplication satisfy exactly
+                    <strong>10 axioms</strong>. These capture the minimum rules needed for linear algebra to work.
+                    Verify all 10 to confirm a new set is a valid vector space.
+                </p>
+
+                <div class="axioms-container">
+                    <div class="axiom-group axiom-group-green">
+                        <div class="axiom-group-title">ADDITION — 5 axioms (abelian group)</div>
+                        <div class="axioms-grid">
+                            <div class="axiom-card">
+                                <div class="axiom-id">A1</div>
+                                <div class="axiom-name">Closure</div>
+                                <div class="axiom-formula">u + v ∈ V</div>
+                                <div class="axiom-note">Sum stays in V</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">A2</div>
+                                <div class="axiom-name">Commutative</div>
+                                <div class="axiom-formula">u + v = v + u</div>
+                                <div class="axiom-note">Order doesn't matter</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">A3</div>
+                                <div class="axiom-name">Associative</div>
+                                <div class="axiom-formula">(u+v)+w = u+(v+w)</div>
+                                <div class="axiom-note">Grouping doesn't matter</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">A4</div>
+                                <div class="axiom-name">Zero exists</div>
+                                <div class="axiom-formula">u + <strong>0</strong> = u</div>
+                                <div class="axiom-note">Additive identity</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">A5</div>
+                                <div class="axiom-name">Inverse exists</div>
+                                <div class="axiom-formula">u + (−u) = <strong>0</strong></div>
+                                <div class="axiom-note">Additive inverse</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="axiom-group axiom-group-blue">
+                        <div class="axiom-group-title">SCALAR MULT — 3 axioms</div>
+                        <div class="axioms-grid axioms-grid-3">
+                            <div class="axiom-card">
+                                <div class="axiom-id">M1</div>
+                                <div class="axiom-name">Closure</div>
+                                <div class="axiom-formula">cu ∈ V</div>
+                                <div class="axiom-note">Scaled vector stays in V</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">M2</div>
+                                <div class="axiom-name">Associative</div>
+                                <div class="axiom-formula">c(du) = (cd)u</div>
+                                <div class="axiom-note">Sequential scaling</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">M3</div>
+                                <div class="axiom-name">Unity</div>
+                                <div class="axiom-formula">1·u = u</div>
+                                <div class="axiom-note">Scalar 1 is identity</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="axiom-group axiom-group-gold axiom-group-full">
+                        <div class="axiom-group-title">DISTRIBUTIVE — 2 axioms (link addition & scaling)</div>
+                        <div class="axioms-grid axioms-grid-2">
+                            <div class="axiom-card">
+                                <div class="axiom-id">D1</div>
+                                <div class="axiom-name">Scalar over vectors</div>
+                                <div class="axiom-formula">c(u+v) = cu + cv</div>
+                                <div class="axiom-note">"Scale the mix = mix the scaled"</div>
+                            </div>
+                            <div class="axiom-card">
+                                <div class="axiom-id">D2</div>
+                                <div class="axiom-name">Scalars add</div>
+                                <div class="axiom-formula">(c+d)u = cu + du</div>
+                                <div class="axiom-note">Scale factors combine</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="callout callout-gold" style="margin-top:1.5rem">
+                    <div class="callout-icon">🔑</div>
+                    <div><strong>Why does this matter?</strong> These properties enable computation.
+                        Commutativity lets you reorder terms. Distributivity allows factoring.
+                        Closure guarantees results stay in the space. Without all 10, the algebra breaks down.
+                        <em>ℝⁿ, matrices, polynomials, continuous functions — all satisfy these 10.</em>
+                    </div>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Common Vector Spaces</span>
+                    ℝⁿ — n-tuples of reals &nbsp;·&nbsp; Mₘₓₙ — all m×n matrices &nbsp;·&nbsp; Pₙ — polynomials deg ≤ n
+                    &nbsp;·&nbsp; C[a,b] — continuous functions
+                </div>
+            </section>
+
+            <!-- ── 1.4 LINEAR COMBINATIONS ── -->
+            <section class="content-section" id="s14">
+                <div class="section-number-badge">1.4</div>
+                <h2 class="topic-heading">⚗️ <span>Linear Combinations</span></h2>
+                <p class="topic-desc">
+                    A <strong>linear combination</strong> of vectors v₁, v₂, …, vₖ is any sum
+                    c₁v₁ + c₂v₂ + … + cₖvₖ where the cᵢ are real scalars.
+                    This single idea — <em>mix scaled copies of vectors</em> — is the engine of all of linear algebra.
+                </p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🎨</div>
+                        <h4>Mixing Colors</h4>
+                        <p>Any screen color = c₁·Red + c₂·Green + c₃·Blue.<br />
+                            Yellow = 1·[255,0,0] + 1·[0,255,0] + 0·[0,0,255] = [255,255,0].<br />
+                            <em>Every color is a linear combination of three basis vectors.</em>
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📻</div>
+                        <h4>Blending Audio Signals</h4>
+                        <p>A mixed audio track = c₁·vocals + c₂·bass + c₃·drums.<br />
+                            Each track is a vector in ℝⁿ; mixing is a linear combination.
+                            Changing cᵢ changes the volume of that component.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🌐</div>
+                        <h4>Span</h4>
+                        <p>span{v₁,…,vₖ} = <em>all</em> possible linear combinations.<br />
+                            Two non-parallel 2D vectors span all of ℝ² — you can reach every point in the plane.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">⚡</div>
+                        <h4>Circuit Superposition</h4>
+                        <p>By the superposition theorem: V_total = c₁V_source1 + c₂V_source2.<br />
+                            Each source contributes a vector; the total response is their linear combination.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🍜</div>
+                        <h4>Nutritional Goals</h4>
+                        <p>Food A has [20g protein, 5g fat, 30g carbs]. Food B has [10g, 15g, 10g].
+                            Eating c₁ servings of A and c₂ servings of B gives nutrition vector c₁A + c₂B.
+                            Finding the right c₁, c₂ to hit a target = solving a linear system.</p>
+                    </div>
+                </div>
+
+                <!-- Color linear combination companion embed -->
+                <div class="companion-embed">
+                    <div class="companion-header">
+                        <span class="companion-tag">🔗 Teammate Project — Section 1.4</span>
+                        <span class="companion-title">See Linear Combinations Through Color Mixing</span>
+                    </div>
+                    <p class="companion-desc">
+                        The interactive RGB mixer below (built by your classmates) lets you set the coefficients c₁, c₂,
+                        c₃ and
+                        see in real-time how any color is a linear combination of the three primary basis vectors.
+                        This is exactly what a linear combination means — visually.
+                    </p>
+                    <a href="https://linearalgebraincolor.lovable.app/" target="_blank" rel="noopener"
+                        class="companion-btn">
+                        🎨 Try the Color Linear Combination Visualizer →
+                    </a>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Linear Combination & Span</span>
+                    w = c₁v₁ + c₂v₂ + … + cₖvₖ &nbsp;&nbsp; (c₁,…,cₖ ∈ ℝ)<br />
+                    span{v₁,…,vₖ} = { c₁v₁+…+cₖvₖ : cᵢ ∈ ℝ } ⊆ V<br />
+                    Finding cᵢ such that w = Σcᵢvᵢ is equivalent to solving a linear system Ac = w
+                </div>
+            </section>
+
+            <!-- ── 1.5 ZERO VECTOR ── -->
+            <section class="content-section" id="s15">
+                <div class="section-number-badge">1.5</div>
+                <h2 class="topic-heading">⭕ <span>The Zero Vector and Its Role</span></h2>
+                <p class="topic-desc">
+                    The <strong>zero vector</strong> <strong>0</strong> = [0, 0, …, 0]ᵀ is the <em>additive
+                        identity</em> of every vector space.
+                    It is not merely zero in a numerical sense — it represents <em>absence of information</em>
+                    in whatever domain the vectors live in.
+                </p>
+
+                <div class="info-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+                    <div class="info-card">
+                        <div class="info-card-icon">⭕</div>
+                        <h4>Additive Identity</h4>
+                        <p>v + <strong>0</strong> = v for every v ∈ V. (Axiom A4)<br />
+                            Every vector space must contain the zero vector — it cannot be empty.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🖤</div>
+                        <h4>Black in Color Space</h4>
+                        <p>In RGB: the zero vector [0, 0, 0] = <strong>black</strong>. No red, no green, no blue —
+                            absence of all light.
+                            Adding black to any color leaves it unchanged.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔇</div>
+                        <h4>Silence in Audio</h4>
+                        <p>In audio: the zero vector [0, 0, …, 0] is <strong>silence</strong> — zero amplitude at every
+                            sample.
+                            Adding silence to a signal leaves it unchanged.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔌</div>
+                        <h4>Zero State in Circuits</h4>
+                        <p>The zero voltage vector [0, 0, …, 0] = no excitation (all sources off).
+                            Zero-input response means the circuit starts from this state.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📝</div>
+                        <h4>Empty Ingredient List</h4>
+                        <p>A recipe with [0g flour, 0g sugar, 0 eggs, 0g butter] = the zero recipe.
+                            Add it to any recipe and nothing changes. Every domain has its own version of "nothing."</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-gold" style="margin-top:1rem">
+                    <div class="callout-icon">🧠</div>
+                    <div><strong>Think About It:</strong> Why is silence a vector?
+                        Silence is [0, 0, 0, ..., 0] at every audio sample. It satisfies all 10 axioms.
+                        Adding silence to any signal leaves it unchanged (additive identity).
+                        Scaling silence by any constant still gives silence (closure).
+                        Without silence in the space, you could not subtract a signal from itself.
+                        The zero vector is unavoidable; every vector space must contain it.</div>
+                </div>
+
+                <div class="callout callout-blue">
+                    <div class="callout-icon">📖</div>
+                    <div><strong>Why every vector space must contain <strong>0</strong>:</strong>
+                        From Axiom A5, v + (−v) = <strong>0</strong>. So the result of subtracting any vector from
+                        itself
+                        must live in V. If <strong>0</strong> were not in V, V would fail to be closed under addition.
+                    </div>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Zero Vector</span>
+                    <strong>0</strong> = [0, 0, …, 0]ᵀ ∈ V &nbsp;&nbsp;&nbsp; v + <strong>0</strong> = v (identity)
+                    &nbsp;&nbsp;&nbsp; 0·v = <strong>0</strong> (scalar zero times any vector)
+                </div>
+            </section>
+
+            <!-- ── 1.6 DIMENSIONALITY ── -->
+            <section class="content-section" id="s16">
+                <div class="section-number-badge">1.6</div>
+                <h2 class="topic-heading">📊 <span>Dimensionality and Information Content</span></h2>
+                <p class="topic-desc">
+                    The <strong>dimension</strong> of a vector is the number of its components — it determines how much
+                    information the vector can hold. Bigger dimension = richer representation,
+                    but also more computational cost.
+                </p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🖼️</div>
+                        <h4>Images → High-Dim Vectors</h4>
+                        <p>28×28 grayscale (MNIST): ℝ⁷⁸⁴<br />
+                            1080p RGB frame: ℝ⁶²²⁰⁸⁰<br />
+                            Each pixel is one component; the entire image is one vector.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🎵</div>
+                        <h4>Audio → Time-Series Vectors</h4>
+                        <p>1 sec at 44.1 kHz: ℝ⁴⁴¹⁰⁰<br />
+                            3 min song: ℝ⁷⁹³⁸⁰⁰⁰<br />
+                            Dimension = number of time-samples.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📡</div>
+                        <h4>Sensor Data</h4>
+                        <p>An IoT node reading temperature, humidity, pressure, CO₂ at each timestep
+                            creates a 4D measurement vector per sample.
+                            A dataset of 1000 samples → a 4×1000 matrix.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔍</div>
+                        <h4>Information vs Dimensionality</h4>
+                        <p>High-dimensional data often lies on a <em>lower-dimensional subspace</em>.
+                            PCA and SVD (Ch.7) discover the true dimensionality; the rank of the data matrix.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🎨</div>
+                        <h4>Grayscale vs RGB</h4>
+                        <p>A 100×100 grayscale image: one brightness value per pixel = vector in ℝ¹⁰⁴.
+                            The same image in RGB: three values per pixel = vector in ℝ³⁰⁰⁰⁰.
+                            Color triples the dimension. More information per pixel, but 3× the storage.</p>
+                    </div>
+                </div>
+
+                <!-- Vision app companion -->
+                <div class="companion-embed">
+                    <div class="companion-header">
+                        <span class="companion-tag">🔗 Teammate Project — Section 1.6</span>
+                        <span class="companion-title">Edge Vision Dance — Images as Vectors</span>
+                    </div>
+                    <p class="companion-desc">
+                        Explore how images are represented as high-dimensional vectors and how linear algebra operations
+                        (edge detection, filtering, transformations) are applied to them — all built by your classmates.
+                    </p>
+                    <a href="https://edge-vision-dance.lovable.app/" target="_blank" rel="noopener"
+                        class="companion-btn">
+                        🖼️ Explore Image Vectors & Vision →
+                    </a>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Dimension & Rank</span>
+                    dim(V) = number of vectors in any basis of V<br />
+                    Effective dimension of data ≤ raw dimension — revealed by SVD (Chapter 7)
+                </div>
+            </section>
+
+            <!-- ── 1.7 CONVEX & AFFINE ── -->
+            <section class="content-section" id="s17">
+                <div class="section-number-badge">1.7</div>
+                <h2 class="topic-heading">🎨 <span>Convex and Affine Combinations (Preview)</span></h2>
+                <p class="topic-desc">
+                    Special cases of linear combinations arise when the coefficients are constrained.
+                    <strong>Convex combinations</strong> (coefficients ≥ 0, sum = 1) produce points <em>inside</em> a
+                    shape.
+                    <strong>Affine combinations</strong> (sum = 1, no sign constraint) produce points on a line or plane
+                    through the vectors.
+                </p>
+
+                <div class="info-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+                    <div class="info-card">
+                        <div class="info-card-icon">🎨</div>
+                        <h4>Convex Combination</h4>
+                        <p>w = c₁v₁ + c₂v₂, where <strong>c₁+c₂=1, c₁≥0, c₂≥0</strong>.<br />
+                            w lies on the <em>line segment</em> between v₁ and v₂.
+                            Color interpolation (gradient): any blend between two colors.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📍</div>
+                        <h4>Affine Combination</h4>
+                        <p>w = c₁v₁ + c₂v₂, where <strong>c₁+c₂=1</strong> (no sign constraint).<br />
+                            w lies on the <em>line through</em> v₁ and v₂.
+                            Midpoint: c₁=c₂=½ gives w = (v₁+v₂)/2.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🌈</div>
+                        <h4>Graphics Application</h4>
+                        <p>Web gradients, CSS color stops, UV texture mapping — all
+                            convex interpolations between control colors/points.
+                            k=0 gives start color; k=1 gives end color; k=0.5 gives midpoint.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-blue" style="margin-top:1.5rem">
+                    <div class="callout-icon">🎯</div>
+                    <div><strong>Student Tip — Midpoints Made Easy:</strong> The <em>midpoint</em> of two points
+                        P₁ and P₂ is just the affine combination with c₁ = c₂ = 0.5:
+                        <code>M = 0.5·P₁ + 0.5·P₂ = (P₁ + P₂)/2</code>.
+                        This works in any dimension — 2D, 3D, or even for colours!
+                        The midpoint of red [255,0,0] and blue [0,0,255] is [127.5,0,127.5] — a purple.
+                    </div>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Combination Types</span>
+                    Linear: w = Σcᵢvᵢ &nbsp; (no constraints on cᵢ)<br />
+                    Affine: w = Σcᵢvᵢ, &nbsp; Σcᵢ = 1<br />
+                    Convex: w = Σcᵢvᵢ, &nbsp; Σcᵢ = 1, &nbsp; cᵢ ≥ 0 &nbsp;&nbsp;→&nbsp; w inside convex hull
+                </div>
+            </section>
+
+            <!-- ── 1.8 LINEAR INDEPENDENCE ── -->
+            <section class="content-section" id="s18">
+                <div class="section-number-badge">1.8</div>
+                <h2 class="topic-heading">🔗 <span>Linear Independence (Preview)</span></h2>
+                <p class="topic-desc">
+                    Vectors are <strong>linearly independent</strong> if no one of them can be expressed as a
+                    combination of the others.
+                    Independence = <em>no redundancy</em>. A basis is a maximally efficient independent spanning set.
+                </p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">✅</div>
+                        <h4>Independent</h4>
+                        <p>c₁v₁+c₂v₂+…+cₖvₖ = <strong>0</strong> implies all cᵢ = 0.<br />
+                            No vector is "hiding inside" the others. Each adds new information.<br />
+                            î, ĵ, k̂ are independent — no two point in the same direction.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">❌</div>
+                        <h4>Dependent (Redundant)</h4>
+                        <p>If one vector = linear combination of others, the set is dependent.
+                            Example: [1,0], [0,1], [2,3] — the third = 2·first + 3·second. Remove it: no information
+                            lost.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Basis</h4>
+                        <p>A <strong>basis</strong> = linearly independent set that spans V.<br />
+                            Every v ∈ V has a <em>unique</em> representation in terms of basis vectors.<br />
+                            dim(V) = number of basis vectors.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🎨</div>
+                        <h4>Why RGB is a Basis</h4>
+                        <p>Red, Green, Blue are <em>independent</em> — none is a mix of the other two (they're primary!)
+                            and together they span the entire visible color gamut of the screen.
+                            Perfect example of a basis in action.</p>
+                    </div>
+                </div>
+
+                <div class="callout callout-gold" style="margin-top:1.5rem">
+                    <div class="callout-icon">💡</div>
+                    <div><strong>How to Check Independence (Quick Test):</strong>
+                        Put the vectors as columns of a matrix → row reduce → if every column has a pivot,
+                        they're independent. If any column lacks a pivot, that vector is redundant.
+                        <em>This is exactly what Gaussian elimination (Chapter 3) does.</em>
+                    </div>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Linear Independence Test</span>
+                    {v₁,…,vₖ} independent ⟺ c₁v₁+…+cₖvₖ = 0 implies c₁=…=cₖ=0<br />
+                    Equivalently: rank([v₁|v₂|…|vₖ]) = k (no column is a combo of others)
+                </div>
+
+                <!-- Vision App — redundancy connection -->
+                <div class="companion-embed" style="margin-top:1.5rem">
+                    <div class="companion-header">
+                        <span class="companion-tag">🔗 Teammate Project — Section 1.8</span>
+                        <span class="companion-title">Edge Vision Dance — Independence in Images</span>
+                    </div>
+                    <p class="companion-desc">
+                        In images, many nearby pixels carry <em>redundant</em> (dependent) information —
+                        they're almost identical. Edge detection finds the <strong>independent</strong> changes:
+                        boundaries where pixel values actually differ. Removing redundancy = finding
+                        the independent components. See it live in your classmates' project:
+                    </p>
+                    <a href="https://edge-vision-dance.lovable.app/" target="_blank" rel="noopener"
+                        class="companion-btn">
+                        🖼️ Explore Independence in Image Vectors →
+                    </a>
+                </div>
+            </section>
+
+            <!-- ── 1.9 PARALLELOGRAM LAW ── -->
+            <section class="content-section" id="s19">
+                <div class="section-number-badge">1.9</div>
+                <h2 class="topic-heading">◇ <span>Parallelogram Law (Preview)</span></h2>
+                <p class="topic-desc">
+                    The <strong>Parallelogram Law</strong> connects the <em>diagonals</em> of a parallelogram
+                    to its <em>sides</em>. If you form a parallelogram from vectors <strong>u</strong> and
+                    <strong>v</strong>, the two diagonals are <strong>u + v</strong> and <strong>u − v</strong>.
+                    The law says: <em>the sum of the squares of the diagonals equals twice the sum of
+                        the squares of the sides</em>. This identity holds in every inner product space.
+                </p>
+
+                <!-- Student-friendly explanation -->
+                <div class="callout callout-blue">
+                    <div class="callout-icon">📖</div>
+                    <div>
+                        <strong>In Plain English:</strong> Imagine two vectors <strong>u</strong> and
+                        <strong>v</strong> forming the sides of a parallelogram. The diagonals are
+                        <strong>u+v</strong> (long diagonal) and <strong>u−v</strong> (short diagonal).
+                        The Parallelogram Law says:<br />
+                        <code
+                            style="display:block; text-align:center; font-size:1.05rem; margin:0.5rem 0; color:var(--accent)">
+                            ‖u+v‖² + ‖u−v‖² = 2‖u‖² + 2‖v‖²
+                        </code>
+                        <em>"The total squared length of both diagonals = twice the total squared length of both
+                            sides."</em>
+                        <br />This is a generalisation of the Pythagorean theorem. When u ⊥ v, the diagonals
+                        have equal length and the parallelogram becomes a rectangle.
+                    </div>
+                </div>
+
+                <div class="info-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Geometric Meaning</h4>
+                        <p>Draw u and v from the same point → complete the parallelogram.
+                            One diagonal = u+v, the other = u−v.
+                            The law constrains how "stretched" the shape can be.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔍</div>
+                        <h4>Special Case: Rectangle</h4>
+                        <p>When u ⊥ v (perpendicular), ‖u+v‖ = ‖u−v‖ and both
+                            = √(‖u‖²+‖v‖²). The parallelogram law reduces to the <strong>Pythagorean theorem</strong>!
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🧪</div>
+                        <h4>Why It Matters</h4>
+                        <p>The Parallelogram Law characterises <strong>inner product spaces</strong>.
+                            A normed space is an inner product space if and only if this law holds.
+                            It's the "fingerprint" of dot-product geometry.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">⚡</div>
+                        <h4>ECE Connection</h4>
+                        <p>In signal processing: ‖x+y‖² + ‖x−y‖² = 2‖x‖² + 2‖y‖²
+                            relates the total energy of added and subtracted signals to individual signal energies.
+                            Used in OFDM and antenna diversity analysis.</p>
+                    </div>
+                </div>
+
+                <!-- Cross product — parallelogram area visualiser -->
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">Parallelogram Visualizer — Cross Product gives the Area</span>
+                    </div>
+                    <div class="controls-bar">
+                        <div class="ctrl-group"><span class="ctrl-label">Vector u</span>
+                            <div class="ctrl-row"><input type="range" id="cross-ax" min="-4" max="4" step="0.1"
+                                    value="3" /><span class="ctrl-val" id="cross-ax-val">ux=3</span></div>
+                            <div class="ctrl-row"><input type="range" id="cross-ay" min="-4" max="4" step="0.1"
+                                    value="0" /><span class="ctrl-val" id="cross-ay-val">uy=0</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">Vector v</span>
+                            <div class="ctrl-row"><input type="range" id="cross-bx" min="-4" max="4" step="0.1"
+                                    value="1" /><span class="ctrl-val" id="cross-bx-val">vx=1</span></div>
+                            <div class="ctrl-row"><input type="range" id="cross-by" min="-4" max="4" step="0.1"
+                                    value="2" /><span class="ctrl-val" id="cross-by-val">vy=2</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">|u × v| = Area</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="cross-result"
+                                    style="font-size:1.2rem;font-weight:700;color:var(--accent)">6.00</span></div>
+                        </div>
+                    </div>
+                    <div class="viz-canvas-wrap"><canvas id="cross-canvas" height="340"></canvas></div>
+                    <div class="viz-hint">💡 The <strong>shaded parallelogram area = |u × v|</strong>.
+                        Parallel vectors → area = 0 (flat!). Perpendicular → maximum area.</div>
+                </div>
+
+                <!-- Dot product — projection & angle visualiser -->
+                <div class="viz-wrapper" style="margin-top:2rem">
+                    <div class="viz-header"><span class="viz-title">Dot Product & Projection — Measuring
+                            Alignment</span></div>
+                    <div class="controls-bar">
+                        <div class="ctrl-group"><span class="ctrl-label">u — direction angle</span>
+                            <div class="ctrl-row"><input type="range" id="dot-a-angle" min="0" max="360" step="1"
+                                    value="30" /><span class="ctrl-val" id="dot-a-angle-val">30°</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">v — direction angle</span>
+                            <div class="ctrl-row"><input type="range" id="dot-b-angle" min="0" max="360" step="1"
+                                    value="75" /><span class="ctrl-val" id="dot-b-angle-val">75°</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">u · v</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="dot-result"
+                                    style="font-size:1.2rem;font-weight:700;color:var(--accent)">8.66</span></div>
+                        </div>
+                        <div class="ctrl-group"><span class="ctrl-label">θ between</span>
+                            <div class="ctrl-row"><span class="ctrl-val" id="dot-angle-between"
+                                    style="color:#D97706;font-weight:700">45°</span></div>
+                        </div>
+                    </div>
+                    <div class="viz-canvas-wrap"><canvas id="dot-canvas" height="340"></canvas></div>
+                    <div class="viz-hint">💡 Set angle difference = 90° → u·v = 0 → <strong>orthogonal!</strong>
+                        The dot product measures how much two vectors "agree" in direction.</div>
+                </div>
+
+                <div class="callout callout-gold" style="margin-top:1.5rem">
+                    <div class="callout-icon">🔑</div>
+                    <div>
+                        <strong>Connecting Dot, Cross & Parallelogram Law:</strong><br />
+                        • <strong>Dot product</strong> u · v = ‖u‖‖v‖ cos θ → measures <em>alignment</em> (how
+                        parallel?)<br />
+                        • <strong>Cross product</strong> |u × v| = ‖u‖‖v‖ sin θ → measures <em>perpendicularity</em>
+                        (the area)<br />
+                        • <strong>Parallelogram Law</strong> uses ‖u+v‖ and ‖u−v‖ → measures <em>diagonal
+                            balance</em><br />
+                        Together they fully describe the geometry of two vectors.
+                    </div>
+                </div>
+
+                <div class="formula-block">
+                    <span class="formula-label">Parallelogram Law & Related Identities</span>
+                    ‖u+v‖² + ‖u−v‖² = 2(‖u‖² + ‖v‖²) &nbsp;&nbsp; ← Parallelogram Law<br />
+                    u·v = ‖u‖‖v‖ cos θ &nbsp;&nbsp; (alignment) &nbsp;&nbsp;&nbsp; |u×v| = ‖u‖‖v‖ sin θ &nbsp;&nbsp;
+                    (area)<br />
+                    ‖v‖ = √(v·v) &nbsp;&nbsp;&nbsp; Cauchy–Schwarz: |u·v| ≤ ‖u‖ · ‖v‖<br />
+                    Polarisation Identity: u·v = ¼[‖u+v‖² − ‖u−v‖²] ← recovers dot product from norms!
+                </div>
+            </section>
+
+            <!-- ── 1.10 EXERCISES ── -->
+            <section class="content-section" id="s110">
+                <div class="section-number-badge">1.10</div>
+                <h2 class="topic-heading">✏️ <span>Exercises — Tiered Problem Sets</span></h2>
+                <p class="topic-desc">Problems are arranged in four tiers from mechanical to synthesis. Work through all
+                    tiers to build genuine understanding.</p>
+
+                <div class="ex-tier">
+                    <div class="ex-tier-header tier-mech">🔧 Tier 1 — Mechanical</div>
+                    <div class="ex-list">
+                        <div class="ex-item"><span class="ex-num">1.</span> Given u = [3, −1, 2]ᵀ and v = [1, 4, −3]ᵀ,
+                            compute: (a) u+v, (b) 3u−2v, (c) |u|, (d) u·v.</div>
+                        <div class="ex-item"><span class="ex-num">2.</span> Find the unit vector in the direction of w =
+                            [5, 12]ᵀ.</div>
+                        <div class="ex-item"><span class="ex-num">3.</span> Let a = [2, 0, 1]ᵀ, b = [0, 1, 3]ᵀ. Compute
+                            a×b and verify it is perpendicular to both a and b.</div>
+                        <div class="ex-item"><span class="ex-num">4.</span> Which 10 axioms does ℝ³ satisfy? Name each
+                            one and verify it holds for specific vectors.</div>
+                        <div class="ex-item"><span class="ex-num">5.</span> Express [7, 5]ᵀ as a linear combination of
+                            [1, 0]ᵀ and [0, 1]ᵀ. Now try with [2, 1]ᵀ and [1, 3]ᵀ.</div>
+                    </div>
+                </div>
+
+                <div class="ex-tier" style="margin-top:1rem">
+                    <div class="ex-tier-header tier-applied">⚡ Tier 2 — Applied (ECE Context)</div>
+                    <div class="ex-list">
+                        <div class="ex-item"><span class="ex-num">6.</span> A 2-node circuit has voltage vector V = [12,
+                            5]ᵀ (volts). A voltage gain matrix doubles all voltages. Write the new voltage vector using
+                            scalar multiplication.</div>
+                        <div class="ex-item"><span class="ex-num">7.</span> Two electric field vectors E₁ = [3, 0, 1]ᵀ
+                            and E₂ = [−1, 2, 0]ᵀ act at a point. Find |E_total| and the angle it makes with E₁.</div>
+                        <div class="ex-item"><span class="ex-num">8.</span> An RGB color c₁ = [255, 0, 0] (red) is
+                            blended with c₂ = [0, 0, 255] (blue) with coefficients 0.3 and 0.7. What is the resulting
+                            color vector? What does it look like?</div>
+                        <div class="ex-item"><span class="ex-num">9.</span> A loudspeaker signal s = [0.5, −0.2, 0.8,
+                            0.1]ᵀ (voltages). Noise n = [0.05, −0.03, 0.07, 0.02]ᵀ. Write the noise-cancelled signal.
+                            What vector operation is this?</div>
+                    </div>
+                </div>
+
+                <div class="ex-tier" style="margin-top:1rem">
+                    <div class="ex-tier-header tier-synth">🔬 Tier 3 — Synthesis</div>
+                    <div class="ex-list">
+                        <div class="ex-item"><span class="ex-num">10.</span> Prove that {[1,2]ᵀ, [3,6]ᵀ} is linearly
+                            dependent. What does this mean geometrically? What is span{v₁, v₂}?</div>
+                        <div class="ex-item"><span class="ex-num">11.</span> A convex color interpolation between orange
+                            [255,165,0] and purple [128,0,128] is needed at t = 0.4. Compute the result and interpret
+                            what it means.</div>
+                        <div class="ex-item"><span class="ex-num">12.</span> Is the set of all vectors [x, y]ᵀ where x ≥
+                            0 a vector space? Check each of the 10 axioms — which one fails?</div>
+                    </div>
+                </div>
+
+                <div class="ex-tier" style="margin-top:1rem">
+                    <div class="ex-tier-header tier-challenge">🏆 Tier 4 — Challenge</div>
+                    <div class="ex-list">
+                        <div class="ex-item"><span class="ex-num">13.</span> A sensor array has 6 sensors. After
+                            measurement one notices the 6-dimensional output vector lies in a 2-dimensional subspace.
+                            What does this mean about the physical phenomenon being measured? How would you use SVD to
+                            discover this?</div>
+                        <div class="ex-item"><span class="ex-num">14.</span> Show that the set of all polynomials of
+                            degree ≤ 2 (with real coefficients) forms a vector space. Identify a basis and state its
+                            dimension.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter Footer -->
+            <div class="chapter-footer-nav">
+                <span class="ch-foot-btn" style="opacity:0.3;pointer-events:none;">
+                    <span class="ch-foot-label">← Previous</span>
+                    <span class="ch-foot-title">Start</span>
+                </span>
+                <a href="../chapter2/index.html" class="ch-foot-btn next">
+                    <span class="ch-foot-label">Next Chapter →</span>
+                    <span class="ch-foot-title">Ch.2: Matrices</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('sidebar-toggle');
+            var overlay = document.getElementById('sidebar-overlay');
+            var isMobile = window.innerWidth <= 900;
+
+            // Start collapsed on mobile, open on desktop
+            if (isMobile) document.body.classList.add('sidebar-collapsed');
+
+            function updateTip() {
+                var collapsed = document.body.classList.contains('sidebar-collapsed');
+                btn.setAttribute('data-tip', collapsed ? 'Show topics' : 'Hide topics');
+            }
+            updateTip();
+
+            btn.addEventListener('click', function () {
+                document.body.classList.toggle('sidebar-collapsed');
+                updateTip();
+            });
+
+            // Close sidebar when clicking overlay on mobile
+            overlay.addEventListener('click', function () {
+                document.body.classList.add('sidebar-collapsed');
+                updateTip();
+            });
+
+            // Adjust on resize
+            window.addEventListener('resize', function () {
+                isMobile = window.innerWidth <= 900;
+            });
+        })();
+    </script>
+</body>
+
+</html>

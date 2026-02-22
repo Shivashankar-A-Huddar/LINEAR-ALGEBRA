@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Chapter 3: Systems of Linear Equations — Interactive visualizations for KLE Tech. Gaussian elimination, row reduction, and applications." />
+    <title>Ch.3 Linear Systems | KLE Tech </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../shared/chapter.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../index.html" class="back-btn">← Home</a>
+            <a href="../index.html" class="nav-kle-logo"><img src="../images/kle_logo.png" alt="KLE Tech" /></a>
+            <div class="nav-breadcrumb">
+                <span>Linear Algebra</span><span class="sep">/</span>
+                <span class="current">Chapter 3 · Systems</span>
+            </div>
+            <div class="nav-chapter-nav">
+                <a href="../chapter2/index.html" class="ch-nav-btn">← Ch.2</a>
+                <a href="../chapter4/index.html" class="ch-nav-btn">Ch.4 →</a>
+            </div>
+        </div>
+    </nav>
+    <div class="chapter-layout">
+        <aside class="sidebar">
+            <div class="sidebar-title">Chapter 3 Topics</div>
+            <a class="sidebar-item active" href="#intro"><span class="si-icon">📌</span> Introduction</a>
+            <a class="sidebar-item" href="#representation"><span class="si-icon">📊</span> Matrix Form Ax=b</a>
+            <a class="sidebar-item" href="#gaussian"><span class="si-icon">🔄</span> Gaussian Elimination</a>
+            <a class="sidebar-item" href="#solutions"><span class="si-icon">🎯</span> Solution Types</a>
+            <a class="sidebar-item" href="#rref"><span class="si-icon">⬜</span> Row Echelon Form</a>
+            <a class="sidebar-item" href="#applications"><span class="si-icon">⚡</span> Applications</a>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-title">Navigate</div>
+            <a class="sidebar-item" href="../chapter2/index.html"><span class="si-icon">←</span> Ch.2 Matrices</a>
+            <a class="sidebar-item" href="../chapter4/index.html"><span class="si-icon">→</span> Ch.4 Vector Spaces</a>
+        </aside>
+        <main class="chapter-main">
+            <div class="ch-hero">
+                <div class="ch-number">Chapter 03</div>
+                <h1 class="ch-title">Systems of <span style="color:var(--accent)">Linear Equations</span></h1>
+                <p class="ch-subtitle">Linear systems arise everywhere — circuit analysis, network flow, structural
+                    mechanics. Mastering Gaussian elimination and understanding solution geometry unlocks real-world
+                    problem solving.</p>
+                <div class="ch-meta">
+                    <div class="ch-meta-item"><span class="icon">📖</span> PP 137</div>
+                    <div class="ch-meta-item"><span class="icon">🎯</span> 6 Topics</div>
+                    <div class="ch-meta-item"><span class="icon">🎮</span> Live Solver</div>
+                </div>
+            </div>
+
+            <section class="content-section" id="intro">
+                <h2 class="topic-heading">📌 <span>Introduction</span></h2>
+                <p class="topic-desc">A system of m linear equations in n unknowns can be written as Ax = b, where A is
+                    an m×n matrix, x is the unknown vector, and b is the right-hand side. Our goal: find all x
+                    satisfying this system.</p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">🔢</div>
+                        <h4>What is a Linear System?</h4>
+                        <p>Each equation defines a hyperplane. The solution is the intersection of all hyperplanes. In
+                            2D: two lines; in 3D: three planes.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Consistent vs Inconsistent</h4>
+                        <p>Consistent: at least one solution. Inconsistent: no solution (parallel lines/planes).
+                            Overdetermined, underdetermined, or square systems.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🌐</div>
+                        <h4>Geometric Interpretation</h4>
+                        <p>2 equations, 2 unknowns: two lines meeting at a point (unique), or parallel (none), or
+                            coincident (infinite). Visualized below.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="representation">
+                <h2 class="topic-heading">📊 <span>Matrix Form: Ax = b</span></h2>
+                <p class="topic-desc">Any linear system can be compactly written as a matrix equation. The augmented
+                    matrix [A|b] contains all information needed to solve the system.</p>
+                <div class="formula-block">
+                    <span class="formula-label">System to Matrix</span>
+                    a₁x + b₁y = c₁ → [a₁ b₁ | c₁]<br />
+                    a₂x + b₂y = c₂ → [a₂ b₂ | c₂]<br /><br />
+                    Ax = b where A = [[a₁,b₁],[a₂,b₂]], x = [x,y]ᵀ, b = [c₁,c₂]ᵀ
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">📋</div>
+                        <h4>Augmented Matrix</h4>
+                        <p>[A|b] — row operations on this matrix preserve the solution set. Gaussian elimination works
+                            on this augmented form.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🔧</div>
+                        <h4>Elementary Row Ops</h4>
+                        <p>1) Swap rows Rᵢ ↔ Rⱼ · 2) Scale row Rᵢ → cRᵢ · 3) Add rows Rᵢ → Rᵢ + cRⱼ. These preserve
+                            solutions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="gaussian">
+                <h2 class="topic-heading">🔄 <span>Gaussian Elimination — Live Solver</span></h2>
+                <p class="topic-desc">Gaussian elimination reduces the augmented matrix to row echelon form, then
+                    back-substitution finds the unknowns. Enter your 2×2 system below and watch each step.</p>
+                <div class="viz-wrapper">
+                    <div class="viz-header">
+                        <span class="viz-title">2×2 System Solver (Step-by-Step)</span>
+                        <div class="viz-controls">
+                            <button class="viz-btn active" onclick="solveSystem()">Solve →</button>
+                            <button class="viz-btn" onclick="loadExample('network')">Circuit Example</button>
+                            <button class="viz-btn" onclick="loadExample('noSol')">No Solution</button>
+                            <button class="viz-btn" onclick="loadExample('infSol')">Inf. Solutions</button>
+                        </div>
+                    </div>
+                    <div style="padding:1.5rem; display:flex; gap:2rem; flex-wrap:wrap; align-items:flex-start;">
+                        <div>
+                            <div class="mat-label" style="margin-bottom:0.5rem">Enter System (2×2)</div>
+                            <div
+                                style="display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:0.5rem; align-items:center; margin-bottom:0.5rem;">
+                                <input type="number" class="mat-cell-input" id="s-a11" value="2"
+                                    style="width:60px;height:50px" />
+                                <span style="color:#64748B;font-weight:600">x +</span>
+                                <input type="number" class="mat-cell-input" id="s-a12" value="1"
+                                    style="width:60px;height:50px" />
+                                <span style="color:#64748B;font-weight:600">y =</span>
+                                <input type="number" class="mat-cell-input" id="s-b1" value="5"
+                                    style="width:60px;height:50px" />
+                            </div>
+                            <div
+                                style="display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:0.5rem; align-items:center;">
+                                <input type="number" class="mat-cell-input" id="s-a21" value="4"
+                                    style="width:60px;height:50px" />
+                                <span style="color:#64748B;font-weight:600">x +</span>
+                                <input type="number" class="mat-cell-input" id="s-a22" value="-2"
+                                    style="width:60px;height:50px" />
+                                <span style="color:#64748B;font-weight:600">y =</span>
+                                <input type="number" class="mat-cell-input" id="s-b2" value="2"
+                                    style="width:60px;height:50px" />
+                            </div>
+                        </div>
+                        <div style="flex:1; min-width:260px;">
+                            <div class="mat-label" style="margin-bottom:0.5rem">Solution Steps</div>
+                            <div id="solution-steps"
+                                style="font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:#0F172A; background:#F0F4FF; border:1.5px solid #BFDBFE; border-radius:10px; padding:1rem; line-height:2; min-height:100px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viz-canvas-wrap">
+                        <canvas id="system-canvas" height="340"></canvas>
+                    </div>
+                    <div class="viz-hint">💡 The intersection point is the unique solution. Drag the sliders to see how
+                        the lines move.</div>
+                </div>
+            </section>
+
+            <section class="content-section" id="solutions">
+                <h2 class="topic-heading">🎯 <span>Types of Solutions</span></h2>
+                <p class="topic-desc">A system Ax = b can have exactly one solution, no solution, or infinitely many —
+                    determined by ranks of A and [A|b].</p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">✅</div>
+                        <h4>Unique Solution</h4>
+                        <p>rank(A) = rank([A|b]) = n. Lines/planes intersect at exactly one point. det(A) ≠ 0.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">❌</div>
+                        <h4>No Solution (Inconsistent)</h4>
+                        <p>rank(A) &lt; rank([A|b]). Parallel planes. A row 0 = c ≠ 0 appears in augmented matrix.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">♾️</div>
+                        <h4>Infinite Solutions</h4>
+                        <p>rank(A) = rank([A|b]) &lt; n. Free variables exist. Solution is a line, plane, or subspace.
+                        </p>
+                    </div>
+                </div>
+                <div class="formula-block">
+                    <span class="formula-label">Rouché–Capelli Theorem</span>
+                    System Ax = b is consistent iff rank(A) = rank([A|b])<br />
+                    Unique solution: rank = n · Infinite solutions: rank &lt; n · Inconsistent: rank(A) &lt; rank([A|b])
+                </div>
+            </section>
+
+            <section class="content-section" id="rref">
+                <h2 class="topic-heading">⬜ <span>Row Echelon & RREF</span></h2>
+                <p class="topic-desc">Row Echelon Form (REF) has leading 1s (pivots) in a staircase pattern. Reduced Row
+                    Echelon Form (RREF) further reduces each pivot column to have only one non-zero entry.</p>
+                <ul class="steps-list">
+                    <li><span class="step-num">1</span><span>Find leftmost non-zero column — the pivot column</span>
+                    </li>
+                    <li><span class="step-num">2</span><span>Swap rows to put non-zero entry at top of pivot
+                            column</span></li>
+                    <li><span class="step-num">3</span><span>Scale the pivot row so the leading entry = 1</span></li>
+                    <li><span class="step-num">4</span><span>Eliminate all other entries in pivot column using row
+                            operations</span></li>
+                    <li><span class="step-num">5</span><span>Ignore pivot row & column, repeat for remaining
+                            submatrix</span></li>
+                </ul>
+                <div class="formula-block">
+                    <span class="formula-label">Example: RREF</span>
+                    [2 1 | 5] → R1/2 → [1 0.5 | 2.5] → R2-4R1 → [1 0.5 | 2.5] → R2/(-4) → [1 0 | 1]<br />
+                    [4 -2 | 2] [4 -2 | 2 ] [0 -4 | -8 ] [0 1 | 2]<br /><br />
+                    x = 1, y = 2
+                </div>
+            </section>
+
+            <section class="content-section" id="applications">
+                <h2 class="topic-heading">⚡ <span>Applications</span></h2>
+                <p class="topic-desc">Linear systems power circuit analysis, network flows, structural mechanics, and
+                    data fitting. Kirchhoff's laws produce a linear system — solving it gives all node voltages and
+                    branch currents.</p>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-card-icon">⚡</div>
+                        <h4>Circuit Analysis (KVL/KCL)</h4>
+                        <p>Each KVL loop and KCL node gives one equation. For n nodes and m loops: linear system of size
+                            (n+m−1) in branch currents/voltages.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">🌐</div>
+                        <h4>Network Flow</h4>
+                        <p>Traffic flow, water distribution, data routing — conservation at each node gives a linear
+                            equation. Flow on edges = unknowns.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📐</div>
+                        <h4>Structural Mechanics</h4>
+                        <p>Force equilibrium at each joint of a truss yields a linear system. Member forces are the
+                            unknowns.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-icon">📊</div>
+                        <h4>Polynomial Fitting</h4>
+                        <p>Fitting a degree-n polynomial through n+1 points requires solving a Vandermonde linear
+                            system.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="chapter-footer-nav">
+                <a href="../chapter2/index.html" class="ch-foot-btn">
+                    <span class="ch-foot-label">← Previous</span>
+                    <span class="ch-foot-title">Ch.2: Matrices</span>
+                </a>
+                <a href="../chapter4/index.html" class="ch-foot-btn next">
+                    <span class="ch-foot-label">Next Chapter →</span>
+                    <span class="ch-foot-title">Ch.4: Vector Spaces</span>
+                </a>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

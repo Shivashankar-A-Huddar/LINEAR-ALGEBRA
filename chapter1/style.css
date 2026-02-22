@@ -1,0 +1,642 @@
+/* Chapter 1 — Vectors | style.css */
+:root {
+    --accent: #0057A8;
+    --accent-rgb: 0, 87, 168;
+}
+
+/* ── Section number badge ─────────────────────────── */
+.section-number-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #0EA5E9);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 87, 168, 0.25);
+}
+
+/* ── Callout boxes ────────────────────────────────── */
+.callout {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.25rem 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.callout-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+}
+
+.callout-blue {
+    background: #EFF6FF;
+    border-left: 4px solid var(--accent);
+    color: #1E3A5F;
+}
+
+.callout-gold {
+    background: #FFFBEB;
+    border-left: 4px solid #F5A300;
+    color: #78350F;
+}
+
+/* ── Companion site embeds ────────────────────────── */
+.companion-embed {
+    background: linear-gradient(135deg, #F0F7FF 0%, #EFF6FF 100%);
+    border: 1.5px solid #BFDBFE;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.companion-embed::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #0EA5E9, #6366F1);
+}
+
+.companion-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.companion-tag {
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.companion-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1E3A5F;
+}
+
+.companion-desc {
+    font-size: 0.88rem;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.companion-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+    border-radius: 50px;
+    transition: all 0.2s;
+    box-shadow: 0 3px 12px rgba(0, 87, 168, 0.25);
+}
+
+.companion-btn:hover {
+    background: #0041A3;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 87, 168, 0.35);
+}
+
+/* ── Ten Axioms layout ────────────────────────────── */
+.axioms-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.axiom-group {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1.5px solid;
+}
+
+.axiom-group-green {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+}
+
+.axiom-group-blue {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+}
+
+.axiom-group-gold {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+}
+
+.axiom-group-full {
+    grid-column: 1 / -1;
+}
+
+.axiom-group-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #374151;
+    margin-bottom: 0.2rem;
+}
+
+.axiom-group-sub {
+    font-size: 0.78rem;
+    color: #6B7280;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.axioms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+}
+
+.axioms-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.axioms-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.axiom-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.axiom-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 87, 168, 0.12);
+}
+
+.axiom-card-wide {
+    grid-column: 1 / -1;
+}
+
+.axiom-id {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    margin-bottom: 0.4rem;
+}
+
+.axiom-group-green .axiom-id {
+    background: #16A34A;
+}
+
+.axiom-group-gold .axiom-id {
+    background: #D97706;
+}
+
+.axiom-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 0.3rem;
+}
+
+.axiom-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.axiom-group-green .axiom-formula {
+    color: #16A34A;
+}
+
+.axiom-group-gold .axiom-formula {
+    color: #D97706;
+}
+
+.axiom-note {
+    font-size: 0.75rem;
+    color: #6B7280;
+    line-height: 1.5;
+}
+
+/* ── Application cards grid ───────────────────────── */
+.app-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.app-card {
+    border-radius: 16px;
+    border: 1.5px solid var(--border, #E2E8F0);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: #fff;
+}
+
+.app-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 87, 168, 0.12);
+}
+
+.app-card-header {
+    padding: 1.1rem 1.25rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.app-icon {
+    font-size: 1.5rem;
+}
+
+.app-card-header h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin: 0;
+}
+
+.app-card-body {
+    padding: 0 1.25rem 1.25rem;
+}
+
+.app-card-body p {
+    font-size: 0.85rem;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+}
+
+.app-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ── Exercise tier styles ─────────────────────────── */
+.ex-tier {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--border, #E2E8F0);
+}
+
+.ex-tier-header {
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+}
+
+.tier-mech {
+    background: #EFF6FF;
+    color: var(--accent);
+}
+
+.tier-applied {
+    background: #FFF7ED;
+    color: #B45309;
+}
+
+.tier-synth {
+    background: #F0FDF4;
+    color: #15803D;
+}
+
+.tier-challenge {
+    background: #FDF4FF;
+    color: #7E22CE;
+}
+
+.ex-list {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ex-item {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: #374151;
+    line-height: 1.7;
+}
+
+.ex-num {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 640px) {
+    .axioms-grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .axioms-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .app-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Calc + Canvas Side-by-Side Row ──────────────── */
+.calc-canvas-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.calc-canvas-row.side-by-side {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.calc-canvas-row.side-by-side .calc-panel {
+    flex: 0 0 34%;
+    max-width: 34%;
+    border-top: none;
+    border-right: 2px solid var(--border, #e2e8f0);
+    overflow-y: visible;
+}
+
+.calc-canvas-row.side-by-side .viz-canvas-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.calc-canvas-row.side-by-side .calc-cards {
+    grid-template-columns: 1fr;
+}
+
+@media (max-width: 800px) {
+    .calc-canvas-row.side-by-side {
+        flex-direction: column;
+    }
+
+    .calc-canvas-row.side-by-side .calc-panel {
+        flex: none;
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--border, #e2e8f0);
+    }
+}
+
+/* ── Calculation Panel ───────────────────────────── */
+.calc-panel {
+    border-top: 2px solid var(--border, #e2e8f0);
+    background: linear-gradient(180deg, #f8fafc 0%, #f0f4ff 100%);
+    padding: 1.25rem 1.25rem 1rem;
+    animation: calcSlide 0.3s ease-out;
+}
+
+@keyframes calcSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calc-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light, #64748b);
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+}
+
+/* Card grid */
+.calc-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+@media (max-width: 700px) {
+    .calc-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Individual card */
+.calc-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s;
+}
+
+.calc-card:hover {
+    box-shadow: 0 3px 12px rgba(0, 87, 168, 0.08);
+}
+
+/* Color accent strip at top */
+.calc-card-mag {
+    border-top: 3px solid #0057A8;
+}
+
+.calc-card-angle {
+    border-top: 3px solid #D97706;
+}
+
+.calc-card-dir {
+    border-top: 3px solid #7C3AED;
+}
+
+/* Card label */
+.calc-card-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.65rem 0.85rem 0;
+    color: #475569;
+}
+
+.calc-card-mag .calc-card-label {
+    color: #0057A8;
+}
+
+.calc-card-angle .calc-card-label {
+    color: #D97706;
+}
+
+.calc-card-dir .calc-card-label {
+    color: #7C3AED;
+}
+
+/* Formula (the general form) */
+.calc-card-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    padding: 0.15rem 0.85rem 0.35rem;
+}
+
+/* Work lines */
+.calc-card-work {
+    padding: 0 0.85rem;
+}
+
+.calc-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #334155;
+}
+
+/* Result (big number) */
+.calc-card-result {
+    padding: 0.5rem 0.85rem 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 800;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 0.4rem;
+}
+
+.calc-card-mag .calc-card-result {
+    color: #0057A8;
+}
+
+.calc-card-angle .calc-card-result {
+    color: #D97706;
+}
+
+.calc-card-dir .calc-card-result {
+    color: #7C3AED;
+}
+
+/* Value highlights: x = teal, y = coral */
+.cv-highlight {
+    font-weight: 700;
+    padding: 0 0.2rem;
+    border-radius: 3px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.cv-x {
+    color: #0284C7;
+    background: rgba(2, 132, 199, 0.08);
+}
+
+.cv-y {
+    color: #DC2626;
+    background: rgba(220, 38, 38, 0.08);
+}
+
+.cv-val {
+    font-weight: 600;
+    transition: color 0.15s;
+}
+
+/* Flash animation on value change */
+@keyframes cvFlash {
+    0% {
+        background: #fde68a;
+    }
+
+    100% {
+        background: transparent;
+    }
+}
+
+.cv-flash {
+    animation: cvFlash 0.45s ease-out;
+    border-radius: 3px;
+}
+
+/* Quadrant badge */
+.calc-quad-badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.q1 {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.q2 {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.q3 {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.q4 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.q0 {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.qa {
+    background: #f0e7fe;
+    color: #6b21a8;
+}

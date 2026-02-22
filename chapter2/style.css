@@ -1,0 +1,95 @@
+/* Chapter 2 — Matrices  |  style.css */
+:root {
+    --accent: #DC2626;
+    --accent-rgb: 220, 38, 38;
+}
+
+/* Matrix calculator UI */
+.matrix-calc-area {
+    padding: 1.5rem;
+    overflow-x: auto;
+}
+
+.mat-input-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.mat-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.mat-label {
+    font-size: 0.72rem;
+    color: #94A3B8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.mat-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.mat-cell-input {
+    width: 64px;
+    height: 54px;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 8px;
+    background: #fff;
+    color: #0F172A;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.mat-cell-input:focus {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.mat-cell-result {
+    width: 64px;
+    height: 54px;
+    border-radius: 8px;
+    background: #FFF5F5;
+    border: 1.5px solid #FECACA;
+    color: #B91C1C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.mat-op-sym {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #CBD5E1;
+    align-self: center;
+    padding-top: 1.2rem;
+}
+
+.mul-formula-hint {
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #B91C1C;
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+}
